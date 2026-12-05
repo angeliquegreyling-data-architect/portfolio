@@ -116,10 +116,10 @@ Designated as the Spend SME for Category Management within a high-stakes, cross-
 - **Primary Tech Stack:** 3NF Logical Data Modeling, Canonical Data Dictionaries, React, TypeScript, GCP / PostgreSQL-Ready Service Adapters
 
 ##### 1. Operational Context & Delivery Bottleneck
-Engaged as Lead Data Architect & Solutions Engineer to formalize the foundational data architecture and front-end productionization for a specialty property catastrophe platform. The client needed an enterprise-grade, investor- and customer-ready decision intelligence prototype for immediate stakeholder validation—without waiting three to four months for full cloud backend provisioning or risking unvalidated schema drift.
+Engaged as Lead Data Architect & Solutions Engineer to formalize the foundational data architecture and front-end productionization for a specialty property catastrophe platform. The client needed an enterprise-grade, investor- and customer-ready decision intelligence prototype for immediate stakeholder validation - without waiting three to four months for full cloud backend provisioning or risking unvalidated schema drift.
 
 ##### 2. Technical Execution & Engineering Rationale
 - **3NF Schema & Predictive Specification Governance:** Authored the end-to-end 3NF logical data model, canonical data dictionary, mathematical specifications, and module-to-data traceability matrices across 24 predictive analytics capabilities. Enforced strict data provenance tagging across structured, unstructured-extracted, and derived fields alongside vector-similarity governance rules.
-- **AI-Augmented Agile Execution & Zero-Defect Handover:** Directed a structured, multi-gate Agile sprint to refactor the prototype into a strictly typed, backend-independent React and TypeScript application using dependency-injected service adapters ready for seamless GCP and PostgreSQL integration—achieving 100% on-time milestone delivery with zero Severity 1 or Severity 2 defects across 2,000+ automated QA assertions.
+- **AI-Augmented Agile Execution & Zero-Defect Handover:** Directed a structured, multi-gate Agile sprint to refactor the prototype into a strictly typed, backend-independent React and TypeScript application using dependency-injected service adapters ready for seamless GCP and PostgreSQL integration - achieving 100% on-time milestone delivery with zero Severity 1 or Severity 2 defects across 2,000+ automated QA assertions.
   
 ---
