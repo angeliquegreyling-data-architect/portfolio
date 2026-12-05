@@ -45,65 +45,120 @@
           ▼
  [CANONICAL 3NF SCHEMA &amp; LOCKED DATA DICTIONARY]
    • Provenance Classification Tags (CAT A / CAT B / CAT C)
+   • Strict Input / Output Service Contracts
           │
           ▼
  [TIER 2: MINI-AUDITOR]
           │
           ▼
  [CLEAN-ROOM BLIND CODE &amp; LOGIC REVIEW]
-   • Zero Context Bias Inspection
+   • Zero-Context Confirmation-Bias Isolation
+   • Independent Schema &amp; Business Rule Audit
           │
           ▼
  [TIER 3: FLIGHT SIM]
           │
           ▼
- [ADVERSARIAL STRESS HARNESS]
+ [ADVERSARIAL STRESS &amp; BOUNDARY HARNESS]
    • 2,000+ Deterministic QA Manifest Assertions
+   • Negative-State, Join Fan-Out &amp; Drift Vectors
           │
           ▼
  [TIER 4: STATIC GATE]
           │
           ▼
- [AUTOMATED LINTING, MEMORY-LEAK &amp; SECURITY RELEASE GATE]</div>
+ [AUTOMATED LINTING, MEMORY-LEAK &amp; SECURITY RELEASE GATE]
+   • Zero Severity 1 / Severity 2 Defect Sign-Off</div>
         </section>
-        <!-- GOVERNANCE CONTROLS -->
+        <!-- TIER 1 -->
         <section class="content-section">
             <div class="section-heading">
-                <p class="section-label">02 // ARCHITECTURAL GOVERNANCE &amp; DEFECT INTERCEPTION</p>
-                <h2>Separation-of-Duties &amp; Adversarial Verification Controls</h2>
+                <p class="section-label">02 // TIER 1: MASTER HUB &amp; PROVENANCE LOCK</p>
+                <h2>Canonical Schema &amp; Runtime Provenance Enforcement</h2>
             </div>
             <div class="profile-content" style="border-left-color: var(--violet);">
                 <div style="margin-bottom: 2rem;">
-                    <h4 style="color: var(--cyan); font-size: 1.1rem; margin-bottom: 0.5rem;">1. Separation of Duties (Author vs. Auditor)</h4>
-                    <p>Decouples code and query generation from verification by routing outputs through an isolated clean-room review pass before execution testing. This eliminates confirmation bias and catches structural errors prior to downstream deployment.</p>
-                </div>
-                <div style="margin-bottom: 2rem;">
-                    <h4 style="color: var(--cyan); font-size: 1.1rem; margin-bottom: 0.5rem;">2. Runtime Provenance Enforcement</h4>
-                    <p>Strictly tags every metric across <code>CAT A</code> (Verified Structured), <code>CAT B</code> (Extracted Document Passage), and <code>CAT C</code> (Mathematically Derived) boundaries to prevent silent metric blending across reporting and analytical layers.</p>
-                </div>
-                <div style="margin-bottom: 2rem;">
-                    <h4 style="color: var(--cyan); font-size: 1.1rem; margin-bottom: 0.5rem;">3. Adversarial Stress &amp; Boundary Simulation</h4>
-                    <p>Executes deterministic edge-case vectors - including 1-to-many <code>LEFT JOIN</code> fan-out checks, UTC ISO-8601 midnight boundary transitions, and <code>"Yes/No"</code> vs. <code>1/0</code> boolean normalization - catching structural defects prior to client handover.</p>
+                    <h4 style="color: var(--cyan); font-size: 1.1rem; margin-bottom: 0.5rem;">1. Locked 3NF Data Dictionary &amp; Service Boundaries</h4>
+                    <p>Before any code generation or UI scaffolding begins, the Master Hub establishes an immutable Third-Normal-Form (3NF) logical data model, canonical field dictionary, and strongly typed input/output service contracts. This prevents AI compilation layers from inventing unmapped columns, altering data types across boundaries, or introducing structural schema drift during rapid sprint execution.</p>
                 </div>
                 <div>
-                    <h4 style="color: var(--cyan); font-size: 1.1rem; margin-bottom: 0.5rem;">4. Expected Operational Outcome</h4>
-                    <p>Compresses multi-month engineering builds into rapid Agile sprints while preventing hallucinations, silent logic drift, and Severity 1/2 runtime defects.</p>
+                    <h4 style="color: var(--cyan); font-size: 1.1rem; margin-bottom: 0.5rem;">2. Tripartite Runtime Provenance Matrix</h4>
+                    <p style="margin-bottom: 0.75rem;"><strong>Strict Source Classification:</strong> Every displayed metric, table cell, and analytical output is tagged at runtime across three non-overlapping provenance classes: <code>CAT A</code> (Verified Structured Ledger Records), <code>CAT B</code> (Extracted Unstructured Document Passages), and <code>CAT C</code> (Mathematically Derived or Vector-Matched Estimates).</p>
+                    <p><strong>Hallucination &amp; Blending Prevention:</strong> Deterministic financial and actuarial formulas remain isolated inside verified calculation engines, while LLM assistants are restricted strictly to plain-English explanation grounded in retrieved context - eliminating silent blending between raw facts and derived projections.</p>
                 </div>
             </div>
         </section>
-        <!-- INTERACTIVE ECOSYSTEM DIRECTORY -->
+        <!-- TIER 2 -->
         <section class="content-section">
             <div class="section-heading">
-                <p class="section-label">03 // INTERACTIVE ECOSYSTEM DIRECTORY</p>
-                <h2>Live Sandbox &amp; Technical Script Access</h2>
+                <p class="section-label">03 // TIER 2: CLEAN-ROOM MINI-AUDITOR</p>
+                <h2>Separation-of-Duties Blind Verification Loop</h2>
             </div>
             <div class="profile-content">
-                <div style="margin-bottom: 1.5rem;">
-                    <h4 style="color: var(--cyan); font-size: 1.1rem; margin-bottom: 0.5rem;">Interactive Simulation Canvas</h4>
-                    <p><a href="https://angeliquegreyling-data-architect.github.io/portfolio/flight-simulator-qa-harness_final.html" target="_blank" rel="noopener noreferrer" style="color: var(--cyan); text-decoration: underline;">Launch Live Flight Simulator QA Harness</a></p>
+                <div style="margin-bottom: 2rem;">
+                    <h4 style="color: var(--cyan); font-size: 1.1rem; margin-bottom: 0.5rem;">1. Author vs. Auditor Decoupling</h4>
+                    <p>Code and SQL query generation are strictly separated from verification. Compiled artifacts are routed into an isolated Clean-Room Mini-Auditor container stripped of conversational history and builder rationale, forcing an unbiased structural inspection against the raw canonical schema and business rules.</p>
+                </div>
+                <div style="margin-bottom: 2rem;">
+                    <h4 style="color: var(--cyan); font-size: 1.1rem; margin-bottom: 0.5rem;">2. Context-Drift &amp; Self-Trace Interception</h4>
+                    <p>During heavy multi-file builds, execution models are audited for subtle memory drift and rule omissions. Any discrepancy between the compiled implementation and the locked business specification generates a structured audit log fed back into prompt refinement before downstream testing proceeds.</p>
                 </div>
                 <div>
-                    <h4 style="color: var(--cyan); font-size: 1.1rem; margin-bottom: 0.5rem;">Production Source Code Implementation</h4>
+                    <h4 style="color: var(--cyan); font-size: 1.1rem; margin-bottom: 0.5rem;">3. Human-in-the-Loop Action Gate Enforcement</h4>
+                    <p>The audit layer verifies that unvalidated records carrying <code>NOT VALIDATED - DATA GAP</code> flags are technically locked against automated financial postings, reserve adjustments, or autonomous approvals without explicit human sign-off.</p>
+                </div>
+            </div>
+        </section>
+        <!-- TIER 3 -->
+        <section class="content-section">
+            <div class="section-heading">
+                <p class="section-label">04 // TIER 3: ADVERSARIAL FLIGHT SIMULATOR HARNESS</p>
+                <h2>Deterministic QA Manifest &amp; Edge-Case Stress Testing</h2>
+            </div>
+            <div class="profile-content" style="border-left-color: var(--violet);">
+                <div style="margin-bottom: 2rem;">
+                    <h4 style="color: var(--cyan); font-size: 1.1rem; margin-bottom: 0.5rem;">1. Machine-Readable 2,000+ Assertion Manifest</h4>
+                    <p>Rather than relying on superficial happy-path spot checks, the Flight Simulator executes a machine-readable QA testing manifest spanning over 2,000 automated assertions across six isolated verification domains:</p>
+                    <div style="background: var(--card-background); border: 1px solid var(--border); padding: 1rem; border-radius: var(--card-radius); font-family: monospace; color: var(--cyan); margin-top: 1rem; font-size: 0.9rem;">
+                        suite_01_schema_and_3nf_boundary_integrity<br>
+                        suite_02_deterministic_unit_and_formula_rules<br>
+                        suite_03_service_adapter_and_api_contracts<br>
+                        suite_04_negative_state_and_user_journeys<br>
+                        suite_05_row_level_security_and_ai_guardrails<br>
+                        suite_06_static_code_and_regression_smoke
+                    </div>
+                </div>
+                <div style="margin-bottom: 2rem;">
+                    <h4 style="color: var(--cyan); font-size: 1.1rem; margin-bottom: 0.5rem;">2. Structural Defect Interception Vectors</h4>
+                    <p>Adversarial test payloads simulate high-risk production anomalies - catching 1-to-many <code>LEFT JOIN</code> row fan-out double-counting (resolved via pre-aggregated CTEs), UTC ISO-8601 midnight timestamp boundary drift, and string <code>"Yes/No"</code> vs. numeric <code>1/0</code> boolean coercion errors before handover.</p>
+                </div>
+                <div>
+                    <h4 style="color: var(--cyan); font-size: 1.1rem; margin-bottom: 0.5rem;">3. Negative-State &amp; Degradation Resilience</h4>
+                    <p>Every workflow is stress-tested across empty datasets, stale external feeds, duplicate batch replays, and concurrent edit conflicts to guarantee idempotent execution and graceful exception routing without silent data corruption.</p>
+                </div>
+            </div>
+        </section>
+        <!-- TIER 4 -->
+        <section class="content-section">
+            <div class="section-heading">
+                <p class="section-label">05 // TIER 4: STATIC CODE GATE &amp; OPERATIONAL OUTCOME</p>
+                <h2>Automated Release Hygiene &amp; Business Impact</h2>
+            </div>
+            <div class="profile-content">
+                <div style="margin-bottom: 2rem;">
+                    <h4 style="color: var(--cyan); font-size: 1.1rem; margin-bottom: 0.5rem;">1. Static Analysis, Memory-Leak &amp; Security Scan</h4>
+                    <p>Prior to milestone sign-off, the codebase passes automated TypeScript strict compilation, linting rules, and static quality gates - identifying and resolving DOM listener leaks (such as unclosed <code>MutationObserver</code> instances), security hotspots, and regression defects.</p>
+                </div>
+                <div style="margin-bottom: 2rem;">
+                    <h4 style="color: var(--cyan); font-size: 1.1rem; margin-bottom: 0.5rem;">2. Expected Operational Outcome</h4>
+                    <p>Compresses multi-month, multi-specialist engineering builds into rapid, fixed-deliverable Agile sprints with zero Severity 1 or Severity 2 defects - giving enterprise stakeholders auditable, deterministic decision-support systems they can trust in production.</p>
+                </div>
+                <div style="margin-bottom: 1.5rem;">
+                    <h4 style="color: var(--cyan); font-size: 1.1rem; margin-bottom: 0.5rem;">3. Interactive Simulation Canvas</h4>
+                    <p><a href="https://github.io" target="_blank" rel="noopener noreferrer" style="color: var(--cyan); text-decoration: underline;">Launch Live Flight Simulator QA Harness</a></p>
+                </div>
+                <div>
+                    <h4 style="color: var(--cyan); font-size: 1.1rem; margin-bottom: 0.5rem;">4. Production Source Code Implementation</h4>
                     <p><a href="https://github.com" target="_blank" rel="noopener noreferrer" style="color: var(--cyan); text-decoration: underline;">Review Pure HTML5/JavaScript Technical Script Logic</a></p>
                 </div>
             </div>
