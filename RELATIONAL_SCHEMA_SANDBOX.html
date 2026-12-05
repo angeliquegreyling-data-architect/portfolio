@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,44 +8,37 @@
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-
+    <!-- =========================================================
+         HEADER
+    ========================================================== -->
     <header class="site-header">
         <div class="header-content">
             <div class="title-block">
-                <p class="eyebrow">SYSTEMS ARCHITECTURE // DATA AUTOMATION</p>
+                <p class="eyebrow">SYSTEM LOG // SYSTEM 06</p>
                 <h1>Relational Database Architecture &amp; Schema Optimization Sandbox</h1>
                 <p class="professional-title">Technical Architecture Specification &amp; Relational Data Integrity Framework</p>
                 <div class="contact-details">
-                    <span>Architect: Angelique Greyling (Principal Systems Solutions Engineer)</span>
+                    <span><strong>Architect:</strong> Angelique Greyling (Principal Systems Solutions Engineer)</span>
                     <span class="separator">|</span>
-                    <span>PostgreSQL Relational Architecture &amp; Schema Optimization</span>
+                    <span><strong>Environment:</strong> PostgreSQL Relational Architecture &amp; Schema Optimization</span>
                 </div>
             </div>
-
-            <div class="system-clock" aria-label="Current UTC system time">
-                <span class="clock-label">UTC SYSTEM TIME</span>
-                <time id="utc-clock">Loading...</time>
+            <div class="system-clock">
+                <span class="clock-label">STATUS</span>
+                <span class="status-badge" style="background: rgba(34, 211, 238, 0.1); border-color: var(--cyan); color: var(--cyan);">PRODUCTION READY / SCHEMA VERIFIED</span>
             </div>
         </div>
     </header>
-
+    <!-- =========================================================
+         MAIN CONTENT
+    ========================================================== -->
     <main>
-
         <section class="content-section">
             <div class="section-heading">
                 <p class="section-label">01 // SYSTEM OVERVIEW</p>
                 <h2>Architectural Metrics &amp; Database Strategy</h2>
             </div>
-
             <div class="profile-content">
-
-                <div style="margin-bottom: 2rem;">
-                    <h4 style="color: var(--cyan); font-size: 1.1rem; margin-bottom: 0.5rem;">System Status</h4>
-                    <p>
-                        <span class="status-badge" style="padding: 0.25rem 0.55rem; background: rgba(118, 88, 166, 0.2); color: #b9a5df; border: 1px solid rgba(118, 88, 166, 0.5); border-radius: 999px; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em;">PRODUCTION READY / SCHEMA VERIFIED</span>
-                    </p>
-                </div>
-
                 <div style="margin-bottom: 2rem;">
                     <h4 style="color: var(--cyan); font-size: 1.1rem; margin-bottom: 0.5rem;">Target Schema Strategy</h4>
                     <p>
@@ -56,7 +48,6 @@
                         analytical consumption.
                     </p>
                 </div>
-
                 <div style="margin-bottom: 2rem;">
                     <h4 style="color: var(--cyan); font-size: 1.1rem; margin-bottom: 0.5rem;">Database Platform</h4>
                     <p>
@@ -65,8 +56,7 @@
                         environments.
                     </p>
                 </div>
-
-                <div style="margin-bottom: 2rem;">
+                <div>
                     <h4 style="color: var(--cyan); font-size: 1.1rem; margin-bottom: 0.5rem;">Architectural Objective</h4>
                     <p>
                         Establish a normalized, constraint-driven relational foundation that
@@ -74,16 +64,13 @@
                         and supports high-volume operational reporting.
                     </p>
                 </div>
-
             </div>
         </section>
-
         <section class="content-section">
             <div class="section-heading">
                 <p class="section-label">02 // CORE DATAFLOW</p>
                 <h2>Relational Data Architecture &amp; ERD Map</h2>
             </div>
-
             <div class="profile-content">
                 <p>
                     The ingestion architecture establishes a controlled progression from
@@ -92,7 +79,6 @@
                     as distinct relational structures, connected through primary and foreign
                     key relationships.
                 </p>
-
                 <div style="background: var(--card-background); border: 1px solid var(--border); padding: 2rem; border-radius: var(--card-radius); font-family: monospace; white-space: pre; overflow-x: auto; color: var(--cyan); line-height: 1.4; font-size: 0.9rem;">
 [UPSTREAM SOURCES] ──► (Raw Transaction &amp; Intake Logs)
                                  │
@@ -105,19 +91,15 @@
         ┌────────────────────────┼────────────────────────┐
         ▼                        ▼                        ▼
 [SOURCING CONTRACTS]    [MATERIAL LEDGERS]       [VENDOR INVOICES]
-  (Composite PKs)         (Performance B-Trees)    (Foreign-Key Clamps)
-                </div>
+  (Composite PKs)         (Performance B-Trees)    (Foreign-Key Clamps)</div>
             </div>
         </section>
-
         <section class="content-section">
             <div class="section-heading">
                 <p class="section-label">03 // NORMALIZATION ENGINE</p>
                 <h2>Third-Normal-Form (3NF) Transaction Core</h2>
             </div>
-
             <div class="profile-content">
-
                 <div style="margin-bottom: 2rem;">
                     <h4 style="color: var(--cyan); font-size: 1.1rem; margin-bottom: 0.5rem;">Structural Minimization &amp; Entity Separation</h4>
                     <p>
@@ -128,7 +110,6 @@
                         across operational transaction records.
                     </p>
                 </div>
-
                 <div style="margin-bottom: 2rem;">
                     <h4 style="color: var(--cyan); font-size: 1.1rem; margin-bottom: 0.5rem;">Anomaly Prevention</h4>
                     <p>
@@ -138,8 +119,7 @@
                         entities through defined relational keys.
                     </p>
                 </div>
-
-                <div style="margin-bottom: 2rem;">
+                <div>
                     <h4 style="color: var(--cyan); font-size: 1.1rem; margin-bottom: 0.5rem;">Relational Compliance</h4>
                     <p>
                         The normalized structure supports consistent business rules and
@@ -148,18 +128,14 @@
                         transformations into dimensional reporting structures.
                     </p>
                 </div>
-
             </div>
         </section>
-
         <section class="content-section">
             <div class="section-heading">
                 <p class="section-label">04 // REFERENTIAL INTEGRITY</p>
                 <h2>Defensive Foreign-Key Clamps &amp; Cascade Enforcement</h2>
             </div>
-
             <div class="profile-content">
-
                 <div style="margin-bottom: 2rem;">
                     <h4 style="color: var(--cyan); font-size: 1.1rem; margin-bottom: 0.5rem;">Strict Reference Mapping</h4>
                     <p>
@@ -170,7 +146,6 @@
                         at the database boundary.
                     </p>
                 </div>
-
                 <div style="margin-bottom: 2rem;">
                     <h4 style="color: var(--cyan); font-size: 1.1rem; margin-bottom: 0.5rem;">Composite Key Assignments</h4>
                     <p>
@@ -181,8 +156,7 @@
                         context.
                     </p>
                 </div>
-
-                <div style="margin-bottom: 2rem;">
+                <div>
                     <h4 style="color: var(--cyan); font-size: 1.1rem; margin-bottom: 0.5rem;">Cascade Governance &amp; Auditability</h4>
                     <p>
                         Explicit update and delete behaviours govern how parent-record
@@ -192,18 +166,14 @@
                         traceable transactional audit requirements.
                     </p>
                 </div>
-
             </div>
         </section>
-
         <section class="content-section">
             <div class="section-heading">
                 <p class="section-label">05 // PERFORMANCE ENGINEERING</p>
                 <h2>High-Velocity Performance B-Tree Index Tuning</h2>
             </div>
-
             <div class="profile-content">
-
                 <div style="margin-bottom: 2rem;">
                     <h4 style="color: var(--cyan); font-size: 1.1rem; margin-bottom: 0.5rem;">Index Strategy</h4>
                     <p>
@@ -213,7 +183,6 @@
                         efficiency of equality, range and ordered retrieval operations.
                     </p>
                 </div>
-
                 <div style="margin-bottom: 2rem;">
                     <h4 style="color: var(--cyan); font-size: 1.1rem; margin-bottom: 0.5rem;">Query &amp; Join Optimization</h4>
                     <p>
@@ -224,8 +193,7 @@
                         downstream reporting performance.
                     </p>
                 </div>
-
-                <div style="margin-bottom: 2rem;">
+                <div>
                     <h4 style="color: var(--cyan); font-size: 1.1rem; margin-bottom: 0.5rem;">Analytical Readiness</h4>
                     <p>
                         The optimized relational layer provides a controlled
@@ -235,18 +203,14 @@
                         of the underlying operational data.
                     </p>
                 </div>
-
             </div>
         </section>
-
         <section class="content-section">
             <div class="section-heading">
                 <p class="section-label">06 // INTERACTIVE ECOSYSTEM</p>
                 <h2>Database Exploration &amp; Implementation Resources</h2>
             </div>
-
             <div class="profile-content" style="border-left-color: var(--violet);">
-
                 <div style="margin-bottom: 2rem;">
                     <h4 style="color: var(--cyan); font-size: 1.1rem; margin-bottom: 0.5rem;">Interactive Simulation Canvas</h4>
                     <p>
@@ -255,13 +219,12 @@
                         architecture sandbox.
                     </p>
                     <p>
-                        <a href="https://angeliquegreyling-data-architect.github.io/portfolio/enterprise-database-erd-analyzer-sandbox.html" target="_blank" rel="noopener noreferrer">
+                        <a href="https://github.io" target="_blank" rel="noopener noreferrer" style="color: var(--cyan); text-decoration: underline;">
                             Launch Live ERD Explorer &amp; SQL Query Analyzer Sandbox
                         </a>
                     </p>
                 </div>
-
-                <div style="margin-bottom: 2rem;">
+                <div>
                     <h4 style="color: var(--cyan); font-size: 1.1rem; margin-bottom: 0.5rem;">Production Source Code Implementation</h4>
                     <p>
                         Review the PostgreSQL relational schema implementation,
@@ -269,18 +232,19 @@
                         foreign-key relationships and database constraint logic.
                     </p>
                     <p>
-                        <a href="schema.sql">Review Pure PostgreSQL Relational Schema Script Logic</a>
+                        <a href="https://github.com" target="_blank" rel="noopener noreferrer" style="color: var(--cyan); text-decoration: underline;">
+                            Review Pure PostgreSQL Relational Schema Script Logic
+                        </a>
                     </p>
                 </div>
-
             </div>
         </section>
-
     </main>
-
+    <!-- =========================================================
+         FOOTER
+    ========================================================== -->
     <footer class="site-footer">
         <p>ANGELIQUE GREYLING | SOLUTIONS PORTFOLIO SYSTEM LOGS</p>
     </footer>
-
 </body>
 </html>
