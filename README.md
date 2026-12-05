@@ -106,3 +106,20 @@ Designated as the Spend SME for Category Management within a high-stakes, cross-
 ##### 2. Technical Execution & Value Realization
 - **Advanced SQL View Optimization:** Independently reverse-engineered and built high-performance SQL data views to enable real-time tracking of volatile shutdown metrics. Recalibrated legacy plant maintenance cost drivers against actual vendor invoice ledgers, exposing deep-seated contract escalation leaks and off-contract spend loops. 
 - **Agile Executive Triage:** Collaborated directly with Bain consultants to translate complex, non-normalized transaction streams into highly clear, actionable spend data during bi-weekly agile sprint reviews, systematically achieving the R33 million targeted operational savings envelope.
+  
+---
+
+#### Case Study 3: AI-Accelerated Claims Intelligence & Data Architecture
+- **Corporate Client:** London Market Specialty InsurTech Startup (NDA-Protected)
+- **Target Environment Scale:** Predictive Portfolio & Exposure Analytics (24 Analytical Capabilities)
+- **Delivery Velocity Metric:** 3-Week Fixed-Deliverable Sprint (100% On-Time Across 5 Acceptance Gates; Zero Severity 1/2 Defects)
+- **Primary Tech Stack:** 3NF Logical Data Modeling, Canonical Data Dictionaries, React, TypeScript, GCP / PostgreSQL-Ready Service Adapters
+
+##### 1. Operational Context & Delivery Bottleneck
+Engaged as Lead Data Architect & Solutions Engineer to formalize the foundational data architecture and front-end productionization for a specialty property catastrophe platform. The client needed an enterprise-grade, investor- and customer-ready decision intelligence prototype for immediate stakeholder validation—without waiting three to four months for full cloud backend provisioning or risking unvalidated schema drift.
+
+##### 2. Technical Execution & Engineering Rationale
+- **3NF Schema & Predictive Specification Governance:** Authored the end-to-end 3NF logical data model, canonical data dictionary, mathematical specifications, and module-to-data traceability matrices across 24 predictive analytics capabilities. Enforced strict data provenance tagging across structured, unstructured-extracted, and derived fields alongside vector-similarity governance rules.
+- **AI-Augmented Agile Execution & Zero-Defect Handover:** Directed a structured, multi-gate Agile sprint to refactor the prototype into a strictly typed, backend-independent React and TypeScript application using dependency-injected service adapters ready for seamless GCP and PostgreSQL integration—achieving 100% on-time milestone delivery with zero Severity 1 or Severity 2 defects across 2,000+ automated QA assertions.
+  
+---
