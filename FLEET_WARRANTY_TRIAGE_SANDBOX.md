@@ -29,10 +29,3 @@
 
 ---
 
-### INTERACTIVE SANDBOX & SOURCE IMPLEMENTATION
-
-* **Interactive Sandbox Prototype:** [Launch Live Fleet Warranty Triage Sandbox](https://angeliquegreyling-data-architect.github.io/portfolio/fleet-warranty-triage-sandbox.html)
-* **Source Code Implementation:** [Review Pure HTML5/JavaScript Technical Script Logic](fleet-warranty-triage-sandbox.html)
-  
-***
-
