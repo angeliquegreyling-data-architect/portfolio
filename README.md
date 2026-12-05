@@ -66,6 +66,16 @@ Operating as an AI-augmented solutions engineer, I maximize development velocity
     * *Interactive Sandbox Prototype:* [Launch Live ERD Explorer & SQL Query Analyzer Sandbox](https://angeliquegreyling-data-architect.github.io/portfolio/enterprise-database-erd-analyzer-sandbox.html)
     * *Source Code Implementation:* [Review Pure PostgreSQL Relational Schema Script Logic](https://github.com/angeliquegreyling-data-architect/portfolio/blob/main/schema.sql)
 
+7. Multi-Tier AI Governance & Verification Harness: [FLIGHT-SIMULATOR-QA-HARNESS](FLIGHT_SIMULATOR_QA_HARNESS.md)
+    * *Core Architecture:* Separation-of-duties AI orchestration and adversarial verification gate enforcing canonical 3NF schemas, runtime `CAT A`/`B`/`C` provenance badges, and 2,000+ deterministic QA assertions to intercept join fan-out, timestamp drift, and boolean coercion defects prior to handover.
+    * *Interactive Sandbox Prototype:* [Launch Live Flight Simulator QA Harness](https://angeliquegreyling-data-architect.github.io/portfolio/flight-simulator-qa-harness_final.html)
+    * *Source Code Implementation:* [Review Pure HTML5/JavaScript Technical Script Logic](flight-simulator-qa-harness_final.html)
+
+8. Decision Intelligence & Triage Sandbox: [FLEET-WARRANTY-TRIAGE-SANDBOX](FLEET_WARRANTY_TRIAGE_SANDBOX.md)
+    * *Core Architecture:* Backend-independent enterprise decision intelligence platform isolating front-end analytics behind typed service adapters over a 3NF relational store, paired with constrained AI executive summarization and human-in-the-loop sign-off gates.
+    * *Interactive Sandbox Prototype:* [Launch Live Fleet Warranty Triage Sandbox](https://angeliquegreyling-data-architect.github.io/portfolio/fleet-warranty-triage-sandbox.html)
+    * *Source Code Implementation:* [Review Pure HTML5/JavaScript Technical Script Logic](fleet-warranty-triage-sandbox.html)
+
 ---
 
 ### SECTION 1: ENTERPRISE BIG DATA ARCHITECTURE & PROCUREMENT LIFECYCLES
