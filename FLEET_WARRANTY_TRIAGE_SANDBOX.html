@@ -40,53 +40,116 @@
                 <h2>Pipeline Engine Execution Flow</h2>
             </div>
             <div style="background: var(--card-background); border: 1px solid var(--border); padding: 2rem; border-radius: var(--card-radius); font-family: monospace; white-space: pre; overflow-x: auto; color: var(--cyan); line-height: 1.4; font-size: 0.9rem;">
-[STAGE 1: INTAKE] ──► Normalized 3NF Relational Entities &amp; Typed Service Contracts
-         │
-[STAGE 2: PROVENANCE] ──► Runtime Data Classification (CAT A / CAT B / CAT C / Data Gap)
-         │
-[STAGE 3: COHORT MATCH] ──► Hard Structured Pre-Filters + Historical Similarity Scoring
-         │
-[STAGE 4: ACTION GATE] ──► Mandatory Human Sign-Off Lock &amp; Immutable UTC Audit Trail</div>
+ [STAGE 1: INTAKE &amp; CONTRACT LOCK]
+          │
+          ▼
+ [NORMALIZED 3NF RELATIONAL ENTITIES &amp; TYPED SERVICE ADAPTERS]
+   • Backend-Independent Interfaces (GCP / PostgreSQL / BigQuery Ready)
+          │
+          ▼
+ [STAGE 2: RUNTIME PROVENANCE]
+          │
+          ▼
+ [TRIPARTITE DATAPOINT CLASSIFICATION &amp; BOUNDARY GATE]
+   • CAT A (ERP Ledger) / CAT B (Deterministic Rules) / CAT C (Cohort Estimate)
+   • Quarantine Lock for NOT VALIDATED - DATA GAP Payloads
+          │
+          ▼
+ [STAGE 3: COHORT MATCH &amp; SIMULATION]
+          │
+          ▼
+ [HARD STRUCTURED PRE-FILTERS &amp; SUBROGATION MODELING]
+   • Similarity Threshold Filtering + Deterministic Treaty Offsets
+          │
+          ▼
+ [STAGE 4: ACTION GATE &amp; AUDIT]
+          │
+          ▼
+ [MANDATORY HUMAN SIGN-OFF LOCK &amp; IMMUTABLE UTC AUDIT TRAIL]</div>
         </section>
-        <!-- ARCHITECTURAL GOVERNANCE & BUSINESS CONTROLS -->
+        <!-- STAGE 1 -->
         <section class="content-section">
             <div class="section-heading">
-                <p class="section-label">02 // ARCHITECTURAL GOVERNANCE &amp; BUSINESS CONTROLS</p>
-                <h2>Runtime Provenance &amp; Action-Gate Enforcement</h2>
+                <p class="section-label">02 // STAGE 1: DECOUPLED DATA ARCHITECTURE</p>
+                <h2>Normalized 3NF Relational Store &amp; Service-Adapter Boundary</h2>
             </div>
             <div class="profile-content" style="border-left-color: var(--violet);">
                 <div style="margin-bottom: 2rem;">
-                    <h4 style="color: var(--cyan); font-size: 1.1rem; margin-bottom: 0.5rem;">1. Decoupled Service-Adapter Boundary</h4>
-                    <p>Isolates front-end analytics behind strongly typed TypeScript interfaces so cloud backends (GCP, PostgreSQL, BigQuery) can be swapped in without rewriting UI components.</p>
-                </div>
-                <div style="margin-bottom: 2rem;">
-                    <h4 style="color: var(--cyan); font-size: 1.1rem; margin-bottom: 0.5rem;">2. Constrained AI Copilot Guardrail</h4>
-                    <p>Restricts LLM functionality strictly to plain-English executive summarization grounded in verified figures—never generating financial reserves or autonomous approvals.</p>
-                </div>
-                <div style="margin-bottom: 2rem;">
-                    <h4 style="color: var(--cyan); font-size: 1.1rem; margin-bottom: 0.5rem;">3. Human-in-the-Loop Action Locks</h4>
-                    <p>Enforces explicit reviewer assignment and blocks unvalidated (<code>NOT VALIDATED - DATA GAP</code>) claims from automated financial posting, recording every sign-off in an immutable UTC audit log.</p>
+                    <h4 style="color: var(--cyan); font-size: 1.1rem; margin-bottom: 0.5rem;">1. Backend-Independent Service Interfaces</h4>
+                    <p>Front-end decision intelligence screens are completely decoupled from underlying storage fixtures behind strongly typed service interfaces. This allows enterprise engineering teams to swap in production cloud databases (including GCP, PostgreSQL, or BigQuery) and live ERP feeds without rewriting UI components or state hooks.</p>
                 </div>
                 <div>
-                    <h4 style="color: var(--cyan); font-size: 1.1rem; margin-bottom: 0.5rem;">4. Expected Operational Outcome</h4>
-                    <p>Eliminates manual spreadsheet triage bottlenecks across high-value warranty claims while guaranteeing audit-ready governance and deterministic financial exposure modeling.</p>
+                    <h4 style="color: var(--cyan); font-size: 1.1rem; margin-bottom: 0.5rem;">2. Referential Entity &amp; Telemetry Boundary Integrity</h4>
+                    <p style="margin-bottom: 0.75rem;"><strong>Canonical Relational Store:</strong> Fleet defect notices, OEM supplier contracts, operating regions, and historical fault cohorts are normalized into a Third-Normal-Form (3NF) schema with strict primary/foreign key constraints to eliminate multi-notice double-counting.</p>
+                    <p><strong>Boundary Quarantine Gate:</strong> Incoming telemetry batches missing mandatory supplier serial hashes are automatically flagged and quarantined at intake rather than propagating unverified records into financial exposure totals.</p>
                 </div>
             </div>
         </section>
-        <!-- INTERACTIVE SANDBOX & SOURCE IMPLEMENTATION -->
+        <!-- STAGE 2 -->
         <section class="content-section">
             <div class="section-heading">
-                <p class="section-label">03 // INTERACTIVE SANDBOX &amp; SOURCE IMPLEMENTATION</p>
-                <h2>Live Sandbox &amp; Technical Script Access</h2>
+                <p class="section-label">03 // STAGE 2: PROVENANCE &amp; CONSTRAINED AI</p>
+                <h2>Tripartite Provenance Classification &amp; Read-Only Copilot Guardrails</h2>
             </div>
             <div class="profile-content">
-                <div style="margin-bottom: 1.5rem;">
-                    <h4 style="color: var(--cyan); font-size: 1.1rem; margin-bottom: 0.5rem;">Interactive Sandbox Prototype</h4>
-                    <p><a href="https://angeliquegreyling-data-architect.github.io/portfolio/fleet-warranty-triage-sandbox.html" style="color: var(--cyan); text-decoration: underline;">Launch Live Fleet Warranty Triage Sandbox</a></p>
+                <div style="margin-bottom: 2rem;">
+                    <h4 style="color: var(--cyan); font-size: 1.1rem; margin-bottom: 0.5rem;">1. Runtime Datapoint Provenance Badges</h4>
+                    <p>Every exposure figure and recovery metric carries a visible runtime provenance badge distinguishing verified ERP/contract ledgers (<code>CAT A</code>), deterministic treaty and subrogation formulas (<code>CAT B</code>), historical fault cohort estimates (<code>CAT C</code>), and blocked incomplete records (<code>NOT VALIDATED - DATA GAP</code>).</p>
+                </div>
+                <div style="margin-bottom: 2rem;">
+                    <h4 style="color: var(--cyan); font-size: 1.1rem; margin-bottom: 0.5rem;">2. Constrained AI Copilot Executive Brief</h4>
+                    <p>LLM functionality is strictly sandboxed as a read-only executive summarization layer grounded exclusively in validated ledger figures. The AI layer is technically prevented from calculating financial reserves, modifying treaty recovery percentages, or executing autonomous claim approvals.</p>
                 </div>
                 <div>
-                    <h4 style="color: var(--cyan); font-size: 1.1rem; margin-bottom: 0.5rem;">Source Code Implementation</h4>
-                    <p><a href="fleet-warranty-triage-sandbox.html" style="color: var(--cyan); text-decoration: underline;">Review Pure HTML5/JavaScript Technical Script Logic</a></p>
+                    <h4 style="color: var(--cyan); font-size: 1.1rem; margin-bottom: 0.5rem;">3. Hard-Filtered Historical Cohort Matching</h4>
+                    <p>Comparable historical fault cohorts pass through hard structured pre-filters and minimum similarity thresholds before entering <code>CAT C</code> severity projections, preventing unrelated equipment failures from skewing reserve ranges.</p>
+                </div>
+            </div>
+        </section>
+        <!-- STAGE 3 -->
+        <section class="content-section">
+            <div class="section-heading">
+                <p class="section-label">04 // STAGE 3: HUMAN-IN-THE-LOOP GOVERNANCE</p>
+                <h2>Approval Assignment Queue &amp; Immutable Audit Trail</h2>
+            </div>
+            <div class="profile-content" style="border-left-color: var(--violet);">
+                <div style="margin-bottom: 2rem;">
+                    <h4 style="color: var(--cyan); font-size: 1.1rem; margin-bottom: 0.5rem;">1. Mandatory Reviewer Assignment &amp; Action Locks</h4>
+                    <p>High-exposure fleet defect notices cannot be approved or posted to financial ledgers without explicit assignment to a designated technical or financial reviewer. Notices flagged with <code>NOT VALIDATED - DATA GAP</code> remain locked at the UI and service boundary until upstream serial verification clears.</p>
+                    <div style="background: var(--card-background); border: 1px solid var(--border); padding: 1rem; border-radius: var(--card-radius); font-family: monospace; color: var(--cyan); margin-top: 1rem; font-size: 0.9rem;">
+                        gate_01_reviewer_assignment_required<br>
+                        gate_02_data_gap_posting_lock<br>
+                        gate_03_utc_timestamped_audit_ledger
+                    </div>
+                </div>
+                <div style="margin-bottom: 2rem;">
+                    <h4 style="color: var(--cyan); font-size: 1.1rem; margin-bottom: 0.5rem;">2. Deterministic Sensitivity &amp; Subrogation Simulator</h4>
+                    <p>Stakeholders can adjust OEM supplier subrogation recovery rates, deductible retention caps, and cohort similarity thresholds in an isolated simulation view to evaluate net retained fleet exposure without mutating underlying <code>CAT A</code> ledger records.</p>
+                </div>
+                <div>
+                    <h4 style="color: var(--cyan); font-size: 1.1rem; margin-bottom: 0.5rem;">3. Immutable UTC Sign-Off Audit Log</h4>
+                    <p>Every reviewer assignment, guardrail block, and executive approval is recorded chronologically with UTC timestamps and verification states to maintain full auditability across engineering and finance teams.</p>
+                </div>
+            </div>
+        </section>
+        <!-- STAGE 4 -->
+        <section class="content-section">
+            <div class="section-heading">
+                <p class="section-label">05 // STAGE 4: OPERATIONAL OUTCOME &amp; DIRECTORY</p>
+                <h2>Business Impact &amp; Live Sandbox Access</h2>
+            </div>
+            <div class="profile-content">
+                <div style="margin-bottom: 2rem;">
+                    <h4 style="color: var(--cyan); font-size: 1.1rem; margin-bottom: 0.5rem;">1. Expected Operational Outcome</h4>
+                    <p>Eliminates manual spreadsheet triage bottlenecks across high-value industrial warranty claims while guaranteeing audit-ready human-in-the-loop governance, transparent provenance tracking, and deterministic financial exposure modeling.</p>
+                </div>
+                <div style="margin-bottom: 1.5rem;">
+                    <h4 style="color: var(--cyan); font-size: 1.1rem; margin-bottom: 0.5rem;">2. Interactive Sandbox Prototype</h4>
+                    <p><a href="https://angeliquegreyling-data-architect.github.io/portfolio/fleet-warranty-triage-sandbox.html" target="_blank" rel="noopener noreferrer" style="color: var(--cyan); text-decoration: underline;">Launch Live Fleet Warranty Triage Sandbox</a></p>
+                </div>
+                <div>
+                    <h4 style="color: var(--cyan); font-size: 1.1rem; margin-bottom: 0.5rem;">3. Production Source Code Implementation</h4>
+                    <p><a href="https://github.com" target="_blank" rel="noopener noreferrer" style="color: var(--cyan); text-decoration: underline;">Review Pure HTML5/JavaScript Technical Script Logic</a></p>
                 </div>
             </div>
         </section>
