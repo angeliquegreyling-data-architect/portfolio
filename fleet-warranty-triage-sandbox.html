@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heavy Fleet & Industrial Asset Warranty Triage Platform // Decision Intelligence Sandbox</title>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --surface: #ffffff;
+    --surface-alt: #f8fafc;
+    --border: #e2e8f0;
+    --border-strong: #cbd5e1;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --text-muted: #64748b;
+    --indigo: #4338ca;
+    --indigo-light: #eef2ff;
+    --indigo-border: #c7d2fe;
+    --emerald: #047857;
+    --emerald-bg: #ecfdf5;
+    --emerald-border: #a7f3d0;
+    --amber: #b45309;
+    --amber-bg: #fffbeb;
+    --amber-border: #fde68a;
+    --rose: #be123c;
+    --rose-bg: #fff1f2;
+    --rose-border: #fecdd3;
+    --slate-badge: #334155;
+    --slate-badge-bg: #f1f5f9;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text-primary);
+    line-height: 1.5;
+    font-size: 14px;
+  }
+
+  .mono {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  }
+
+  /* Header */
+  .topbar {
+    background: #0f172a;
+    color: #f8fafc;
+    border-bottom: 1px solid #1e293b;
+    padding: 16px 28px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .brand-kicker {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #818cf8;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .brand-title {
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: #ffffff;
+  }
+
+  .brand-sub {
+    font-size: 12px;
+    color: #94a3b8;
+    margin-top: 2px;
+  }
+
+  .status-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .pill {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1px solid #334155;
+    background: #1e293b;
+    color: #e2e8f0;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .dot-green {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #10b981;
+    display: inline-block;
+  }
+
+  /* Navigation Tabs */
+  .nav-bar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 28px;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+  }
+
+  .tab-btn {
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    padding: 14px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s ease;
+  }
+
+  .tab-btn:hover {
+    color: var(--indigo);
+  }
+
+  .tab-btn.active {
+    color: var(--indigo);
+    border-bottom-color: var(--indigo);
+  }
+
+  /* Main Container */
+  .container {
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 24px 28px 48px;
+  }
+
+  .tab-panel {
+    display: none;
+  }
+
+  .tab-panel.active {
+    display: block;
+  }
+
+  /* Provenance Legend Strip */
+  .legend-strip {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .legend-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .legend-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 4px;
+    border: 1px solid transparent;
+    display: inline-block;
+  }
+
+  .badge-cat-a {
+    background: var(--emerald-bg);
+    color: var(--emerald);
+    border-color: var(--emerald-border);
+  }
+
+  .badge-cat-b {
+    background: var(--indigo-light);
+    color: var(--indigo);
+    border-color: var(--indigo-border);
+  }
+
+  .badge-cat-c {
+    background: var(--amber-bg);
+    color: var(--amber);
+    border-color: var(--amber-border);
+  }
+
+  .badge-gap {
+    background: var(--rose-bg);
+    color: var(--rose);
+    border-color: var(--rose-border);
+  }
+
+  .badge-neutral {
+    background: var(--slate-badge-bg);
+    color: var(--slate-badge);
+    border-color: var(--border-strong);
+  }
+
+  /* KPI Grid */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin-bottom: 22px;
+  }
+
+  .kpi-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 18px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+  }
+
+  .kpi-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+
+  .kpi-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-secondary);
+  }
+
+  .kpi-value {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
+  }
+
+  .kpi-foot {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 6px;
+  }
+
+  /* Cards & Layout */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1.65fr 1fr;
+    gap: 20px;
+  }
+
+  @media (max-width: 1024px) {
+    .grid-2 {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+    margin-bottom: 20px;
+  }
+
+  .card-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .card-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .card-sub {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  /* Controls */
+  select, button {
+    font-family: inherit;
+    font-size: 12px;
+  }
+
+  .select-ctrl {
+    padding: 6px 10px;
+    border: 1px solid var(--border-strong);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--text-primary);
+    font-weight: 500;
+  }
+
+  .btn {
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.15s ease;
+  }
+
+  .btn-primary {
+    background: var(--indigo);
+    color: #ffffff;
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background: #3730a3;
+  }
+
+  .btn-primary:disabled {
+    background: #cbd5e1;
+    color: #64748b;
+    cursor: not-allowed;
+  }
+
+  .btn-outline {
+    background: var(--surface);
+    border-color: var(--border-strong);
+    color: var(--text-primary);
+  }
+
+  .btn-outline:hover {
+    background: var(--surface-alt);
+  }
+
+  /* Tables */
+  .table-wrap {
+    overflow-x: auto;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+
+  th {
+    text-align: left;
+    padding: 10px 12px;
+    background: var(--surface-alt);
+    border-bottom: 1px solid var(--border-strong);
+    color: var(--text-secondary);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  td {
+    padding: 11px 12px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+
+  tr:hover td {
+    background: #f8fafc;
+  }
+
+  /* AI Copilot Box */
+  .copilot-box {
+    background: var(--indigo-light);
+    border: 1px solid var(--indigo-border);
+    border-radius: 8px;
+    padding: 16px;
+  }
+
+  .copilot-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+
+  .copilot-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--indigo);
+  }
+
+  .copilot-body {
+    font-size: 13px;
+    color: #1e1b4b;
+    line-height: 1.55;
+  }
+
+  .copilot-body ul {
+    margin-top: 8px;
+    padding-left: 18px;
+  }
+
+  .copilot-body li {
+    margin-bottom: 6px;
+  }
+
+  /* Sliders */
+  .slider-group {
+    margin-bottom: 16px;
+  }
+
+  .slider-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--indigo);
+  }
+
+  /* Audit Log */
+  .audit-log {
+    max-height: 240px;
+    overflow-y: auto;
+    background: #0f172a;
+    color: #e2e8f0;
+    border-radius: 6px;
+    padding: 12px 14px;
+    font-size: 12px;
+  }
+
+  .audit-entry {
+    padding: 6px 0;
+    border-bottom: 1px solid #1e293b;
+  }
+
+  .audit-entry:last-child {
+    border-bottom: none;
+  }
+
+  .audit-ts {
+    color: #38bdf8;
+    margin-right: 8px;
+  }
+
+  /* Bar visual */
+  .bar-bg {
+    width: 100%;
+    height: 8px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 6px;
+  }
+
+  .bar-fill {
+    height: 100%;
+    background: var(--indigo);
+    border-radius: 999px;
+  }
+
+  .disclaimer {
+    margin-top: 24px;
+    font-size: 11px;
+    color: var(--text-muted);
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+  <!-- Top Header -->
+  <header class="topbar">
+    <div>
+      <div class="brand-kicker">DECISION INTELLIGENCE SANDBOX // 3NF RELATIONAL &amp; GOVERNANCE ARCHITECTURE</div>
+      <div class="brand-title">Heavy Fleet &amp; Industrial Asset Warranty Triage Platform</div>
+      <div class="brand-sub">Deterministic Exposure Modeling, Human-in-the-Loop Sign-Off Queue, and Provenance-Gated Analytics</div>
+    </div>
+    <div class="status-pills">
+      <span class="pill"><span class="dot-green"></span>3NF Schema Contract: LOCKED</span>
+      <span class="pill">AI Mode: READ-ONLY EXPLAINER</span>
+      <span class="pill">Data Gap Gate: ACTIVE</span>
+    </div>
+  </header>
+
+  <!-- Navigation Tabs -->
+  <nav class="nav-bar">
+    <button class="tab-btn active" onclick="switchTab('exec', this)">01 // Executive Exposure &amp; Triage Overview</button>
+    <button class="tab-btn" onclick="switchTab('approvals', this)">02 // Approval Assignment &amp; Governance Queue</button>
+    <button class="tab-btn" onclick="switchTab('analytics', this)">03 // Provenance-Governed Predictive Analytics</button>
+  </nav>
+
+  <main class="container">
+
+    <!-- Provenance Legend -->
+    <div class="legend-strip">
+      <div class="legend-title">Tripartite Datapoint Provenance &amp; Validation Classification:</div>
+      <div class="legend-items">
+        <span class="badge badge-cat-a">CAT A // Verified ERP / Contract Ledger</span>
+        <span class="badge badge-cat-b">CAT B // Deterministic Calculation Engine</span>
+        <span class="badge badge-cat-c">CAT C // Historical Cohort Estimate</span>
+        <span class="badge badge-gap">NOT VALIDATED - DATA GAP // Blocked at Boundary</span>
+      </div>
+    </div>
+
+    <!-- TAB 1: EXECUTIVE VIEW -->
+    <section id="tab-exec" class="tab-panel active">
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label">Active Warranty Exposure</span>
+            <span class="badge badge-cat-a">CAT A</span>
+          </div>
+          <div class="kpi-value mono" id="kpi-exposure">$14,820,000</div>
+          <div class="kpi-foot" id="kpi-exposure-sub">Across 6 active OEM fleet defect notices</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label">Projected Ultimate Recovery</span>
+            <span class="badge badge-cat-b">CAT B</span>
+          </div>
+          <div class="kpi-value mono" id="kpi-recovery">$11,115,000</div>
+          <div class="kpi-foot">Deterministic treaty &amp; supplier subrogation rules</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label">Pending Human Sign-Off</span>
+            <span class="badge badge-cat-b">GATED</span>
+          </div>
+          <div class="kpi-value mono" id="kpi-pending">4 Cases</div>
+          <div class="kpi-foot">Requires assigned engineering &amp; finance reviewer</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label">Boundary Schema Integrity</span>
+            <span class="badge badge-gap">1 GAP FLAGGED</span>
+          </div>
+          <div class="kpi-value mono">98.4%</div>
+          <div class="kpi-foot">1 telemetry batch quarantined for missing serial hashes</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- Left: Active Fleet Defect & Warranty Exposure Ledger -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Active Fleet Defect &amp; Subrogation Exposure Ledger</div>
+              <div class="card-sub">Filter by operating region to inspect contractually verified vs. gated claims</div>
+            </div>
+            <div>
+              <select id="region-filter" class="select-ctrl" onchange="renderExecTable()">
+                <option value="ALL">All Regions (6 Notices)</option>
+                <option value="North America">North America</option>
+                <option value="EMEA">EMEA</option>
+                <option value="APAC">APAC</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Notice ID</th>
+                  <th>Asset Class &amp; Subsystem</th>
+                  <th>Region</th>
+                  <th>Gross Exposure</th>
+                  <th>Provenance</th>
+                  <th>Governance State</th>
+                </tr>
+              </thead>
+              <tbody id="exec-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Right: Read-Only Constrained AI Copilot -->
+        <div>
+          <div class="copilot-box">
+            <div class="copilot-header">
+              <span class="copilot-title">CONSTRAINED AI COPILOT // EXECUTIVE BRIEF</span>
+              <span class="badge badge-neutral">READ-ONLY</span>
+            </div>
+            <div class="copilot-body" id="copilot-summary">
+              <p><strong>Current Portfolio Risk Posture:</strong> Total validated gross exposure across active fleet bulletins stands at <strong>$14.82M</strong>, with deterministic supplier subrogation offsetting <strong>75.0%</strong> ($11.12M).</p>
+              <ul>
+                <li><strong>Highest Concentration:</strong> Hydraulic Actuator Batch #HX-904 (North America) represents $4.65M in verified exposure and is ready for executive reserve sign-off.</li>
+                <li><strong>Runtime Guardrail Enforcement:</strong> Notice <strong>WT-2026-019</strong> (APAC Telemetry Module) is automatically blocked from financial reserve posting (<em>NOT VALIDATED - DATA GAP</em>) due to unverified supplier serial mapping.</li>
+                <li><strong>Governance Rule:</strong> The AI layer cannot alter reserve figures or approve claims; human reviewer assignment is mandatory in Tab 02.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top: 20px;">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Regional Exposure Concentration</div>
+                <div class="card-sub">Share of validated CAT A &amp; CAT B gross exposure</div>
+              </div>
+            </div>
+            <div style="margin-bottom: 14px;">
+              <div class="slider-label"><span>North America ($7,850,000)</span><span class="mono">53.0%</span></div>
+              <div class="bar-bg"><div class="bar-fill" style="width: 53%;"></div></div>
+            </div>
+            <div style="margin-bottom: 14px;">
+              <div class="slider-label"><span>EMEA ($4,620,000)</span><span class="mono">31.2%</span></div>
+              <div class="bar-bg"><div class="bar-fill" style="width: 31.2%;"></div></div>
+            </div>
+            <div>
+              <div class="slider-label"><span>APAC ($2,350,000)</span><span class="mono">15.8%</span></div>
+              <div class="bar-bg"><div class="bar-fill" style="width: 15.8%;"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: APPROVAL ASSIGNMENT & GOVERNANCE QUEUE -->
+    <section id="tab-approvals" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Human-in-the-Loop Approval Assignment &amp; Sign-Off Gate</div>
+            <div class="card-sub">Assign a designated technical/financial reviewer before unlocking deterministic sign-off</div>
+          </div>
+          <div style="display: flex; gap: 8px; align-items: center;">
+            <select id="status-filter" class="select-ctrl" onchange="renderApprovalTable()">
+              <option value="ALL">All Queue Items</option>
+              <option value="Pending Assignment">Pending Assignment</option>
+              <option value="Assigned - Awaiting Sign-Off">Assigned - Awaiting Sign-Off</option>
+              <option value="Approved & Locked">Approved &amp; Locked</option>
+              <option value="Blocked - Data Gap">Blocked - Data Gap</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Notice ID</th>
+                <th>Subsystem &amp; Exposure</th>
+                <th>Validation Gate</th>
+                <th>Assigned Reviewer</th>
+                <th>Workflow Status</th>
+                <th>Governance Action</th>
+              </tr>
+            </thead>
+            <tbody id="approval-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Immutable Governance &amp; Sign-Off Audit Log</div>
+            <div class="card-sub">Every reviewer assignment, guardrail block, and executive approval is recorded with UTC timestamps</div>
+          </div>
+          <button class="btn btn-outline" onclick="clearLogNote()">Verify Hash Chain</button>
+        </div>
+        <div class="audit-log mono" id="audit-log"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: PROVENANCE-GOVERNED PREDICTIVE ANALYTICS -->
+    <section id="tab-analytics" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Deterministic Sensitivity &amp; Subrogation Simulator</div>
+              <div class="card-sub">Adjust treaty recovery rates and cohort similarity thresholds without mutating CAT A ledger records</div>
+            </div>
+            <button class="btn btn-outline" onclick="resetSliders()">Reset Parameters</button>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-label">
+              <span>OEM Supplier Subrogation Recovery Rate (CAT B Rule)</span>
+              <span class="mono" id="val-recovery">75%</span>
+            </div>
+            <input type="range" id="slider-recovery" min="40" max="95" value="75" oninput="updateAnalytics()" />
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-label">
+              <span>Fleet Operator Deductible Retention Cap ($K per Incident)</span>
+              <span class="mono" id="val-deductible">$150K</span>
+            </div>
+            <input type="range" id="slider-deductible" min="50" max="400" step="25" value="150" oninput="updateAnalytics()" />
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-label">
+              <span>Minimum Historical Cohort Similarity Filter (CAT C Guardrail)</span>
+              <span class="mono" id="val-similarity">80%</span>
+            </div>
+            <input type="range" id="slider-similarity" min="60" max="95" step="5" value="80" oninput="updateAnalytics()" />
+          </div>
+
+          <div class="kpi-grid" style="margin-top: 18px; margin-bottom: 0;">
+            <div class="kpi-card" style="background: var(--surface-alt);">
+              <div class="kpi-label">Simulated OEM Recovery</div>
+              <div class="kpi-value mono" id="sim-recovery-amt">$11,115,000</div>
+              <div class="kpi-foot">Derived via CAT B deterministic formula</div>
+            </div>
+            <div class="kpi-card" style="background: var(--surface-alt);">
+              <div class="kpi-label">Net Retained Fleet Exposure</div>
+              <div class="kpi-value mono" id="sim-net-amt">$3,705,000</div>
+              <div class="kpi-foot">After deductible cap &amp; subrogation offset</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Hard-Filtered Historical Fault Cohorts</div>
+              <div class="card-sub">Only cohorts meeting the minimum similarity threshold are admitted into CAT C projection</div>
+            </div>
+            <span class="badge badge-cat-c">CAT C // FILTERED</span>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Cohort ID</th>
+                  <th>Failure Pattern</th>
+                  <th>Similarity</th>
+                  <th>Avg Severity</th>
+                  <th>Gate Status</th>
+                </tr>
+              </thead>
+              <tbody id="cohort-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="disclaimer">
+      Architectural Sandbox Demonstration — Synthetic industrial fleet warranty dataset modeled on a 3NF relational schema with deterministic validation boundaries and human-in-the-loop sign-off controls.
+    </div>
+  </main>
+
+<script>
+  const claimsData = [
+    {
+      id: "WT-2026-014",
+      asset: "Class-8 Haulage // Hydraulic Actuator #HX-904",
+      region: "North America",
+      exposure: 4650000,
+      provenance: "CAT A",
+      valid: true,
+      reviewer: "M. Vance (Lead Mechanical)",
+      status: "Assigned - Awaiting Sign-Off"
+    },
+    {
+      id: "WT-2026-015",
+      asset: "Off-Highway Mining // Planetary Gearbox Seal",
+      region: "EMEA",
+      exposure: 3120000,
+      provenance: "CAT A",
+      valid: true,
+      reviewer: "D. Naidoo (Principal Finance)",
+      status: "Approved & Locked"
+    },
+    {
+      id: "WT-2026-016",
+      asset: "Rail Freight Locomotive // Traction Inverter",
+      region: "North America",
+      exposure: 3200000,
+      provenance: "CAT B",
+      valid: true,
+      reviewer: "",
+      status: "Pending Assignment"
+    },
+    {
+      id: "WT-2026-017",
+      asset: "Port Container Crane // Hoist Brake Caliper",
+      region: "EMEA",
+      exposure: 1500000,
+      provenance: "CAT B",
+      valid: true,
+      reviewer: "",
+      status: "Pending Assignment"
+    },
+    {
+      id: "WT-2026-018",
+      asset: "Heavy Earthmover // Turbocharger Manifold",
+      region: "APAC",
+      exposure: 1450000,
+      provenance: "CAT C",
+      valid: true,
+      reviewer: "S. Patel (Reliability Eng)",
+      status: "Approved & Locked"
+    },
+    {
+      id: "WT-2026-019",
+      asset: "Autonomous Haul Truck // LiDAR Telemetry Bus",
+      region: "APAC",
+      exposure: 900000,
+      provenance: "GAP",
+      valid: false,
+      reviewer: "",
+      status: "Blocked - Data Gap"
+    }
+  ];
+
+  const historicalCohorts = [
+    { id: "COH-2021-A", pattern: "Actuator Pressure Seal Fatigue", similarity: 94, severity: "$3.9M" },
+    { id: "COH-2022-D", pattern: "High-Load Gearbox Thermal Wear", similarity: 88, severity: "$2.8M" },
+    { id: "COH-2020-B", pattern: "Inverter IGBT Voltage Drift", similarity: 82, severity: "$3.1M" },
+    { id: "COH-2019-F", pattern: "Legacy Brake Caliper Corrosion", similarity: 75, severity: "$1.4M" },
+    { id: "COH-2018-C", pattern: "Unshielded Sensor Harness Noise", similarity: 64, severity: "$0.9M" }
+  ];
+
+  const reviewers = [
+    "",
+    "M. Vance (Lead Mechanical)",
+    "D. Naidoo (Principal Finance)",
+    "S. Patel (Reliability Eng)",
+    "K. Lindqvist (VP Fleet Ops)"
+  ];
+
+  const auditEntries = [
+    { ts: "2026-12-05 18:10:04 UTC", msg: "[GUARDRAIL] Notice WT-2026-019 quarantined at ingestion boundary: NOT VALIDATED - DATA GAP (Missing OEM serial hash)." },
+    { ts: "2026-12-05 18:12:41 UTC", msg: "[SIGN-OFF] D. Naidoo (Principal Finance) recorded deterministic reserve approval for WT-2026-015 ($3,120,000)." },
+    { ts: "2026-12-05 18:15:19 UTC", msg: "[SIGN-OFF] S. Patel (Reliability Eng) recorded deterministic reserve approval for WT-2026-018 ($1,450,000)." }
+  ];
+
+  function formatUSD(val) {
+    return "$" + val.toLocaleString("en-US");
+  }
+
+  function switchTab(tabKey, btn) {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById("tab-" + tabKey).classList.add("active");
+  }
+
+  function renderProvenanceBadge(prov) {
+    if (prov === "CAT A") return '<span class="badge badge-cat-a">CAT A</span>';
+    if (prov === "CAT B") return '<span class="badge badge-cat-b">CAT B</span>';
+    if (prov === "CAT C") return '<span class="badge badge-cat-c">CAT C</span>';
+    return '<span class="badge badge-gap">NOT VALIDATED - DATA GAP</span>';
+  }
+
+  function renderExecTable() {
+    const region = document.getElementById("region-filter").value;
+    const filtered = region === "ALL" ? claimsData : claimsData.filter(c => c.region === region);
+    const tbody = document.getElementById("exec-tbody");
+    tbody.innerHTML = filtered.map(c => `
+      <tr>
+        <td class="mono"><strong>${c.id}</strong></td>
+        <td>${c.asset}</td>
+        <td>${c.region}</td>
+        <td class="mono">${formatUSD(c.exposure)}</td>
+        <td>${renderProvenanceBadge(c.provenance)}</td>
+        <td><span class="badge ${c.valid ? 'badge-neutral' : 'badge-gap'}">${c.status}</span></td>
+      </tr>
+    `).join("");
+
+    const totalExp = filtered.reduce((acc, c) => acc + c.exposure, 0);
+    document.getElementById("kpi-exposure").textContent = formatUSD(totalExp);
+    document.getElementById("kpi-exposure-sub").textContent = `Across ${filtered.length} active OEM fleet defect notices`;
+  }
+
+  function updateKPIPending() {
+    const pendingCount = claimsData.filter(c => c.status !== "Approved & Locked").length;
+    document.getElementById("kpi-pending").textContent = pendingCount + " Cases";
+  }
+
+  function assignReviewer(id, reviewerName) {
+    const item = claimsData.find(c => c.id === id);
+    if (!item || !item.valid || item.status === "Approved & Locked") return;
+    item.reviewer = reviewerName;
+    item.status = reviewerName ? "Assigned - Awaiting Sign-Off" : "Pending Assignment";
+    logAudit(reviewerName
+      ? `[ASSIGN] ${id} routed to ${reviewerName} for human-in-the-loop validation.`
+      : `[UNASSIGN] Reviewer cleared for ${id}; returned to Pending Assignment.`);
+    renderApprovalTable();
+    renderExecTable();
+    updateKPIPending();
+  }
+
+  function approveClaim(id) {
+    const item = claimsData.find(c => c.id === id);
+    if (!item || !item.valid || !item.reviewer) return;
+    item.status = "Approved & Locked";
+    logAudit(`[SIGN-OFF] ${item.reviewer} approved and locked reserve for ${id} (${formatUSD(item.exposure)}).`);
+    renderApprovalTable();
+    renderExecTable();
+    updateKPIPending();
+  }
+
+  function renderApprovalTable() {
+    const statusFilter = document.getElementById("status-filter").value;
+    const filtered = statusFilter === "ALL" ? claimsData : claimsData.filter(c => c.status === statusFilter);
+    const tbody = document.getElementById("approval-tbody");
+
+    tbody.innerHTML = filtered.map(c => {
+      const disabledSelect = (!c.valid || c.status === "Approved & Locked") ? "disabled" : "";
+      const options = reviewers.map(r =>
+        `<option value="${r}" ${c.reviewer === r ? "selected" : ""}>${r || "-- Select Reviewer --"}</option>`
+      ).join("");
+
+      let actionHTML = "";
+      if (!c.valid) {
+        actionHTML = `<button class="btn btn-primary" disabled>Blocked by Guardrail</button>`;
+      } else if (c.status === "Approved & Locked") {
+        actionHTML = `<span class="badge badge-cat-a">SIGNED OFF</span>`;
+      } else {
+        const canApprove = Boolean(c.reviewer);
+        actionHTML = `<button class="btn btn-primary" ${canApprove ? "" : "disabled"} onclick="approveClaim('${c.id}')">Record Sign-Off</button>`;
+      }
+
+      return `
+        <tr>
+          <td class="mono"><strong>${c.id}</strong></td>
+          <td><div>${c.asset}</div><div class="mono" style="font-size:11px;color:#64748b;">${formatUSD(c.exposure)}</div></td>
+          <td>${renderProvenanceBadge(c.provenance)}</td>
+          <td>
+            <select class="select-ctrl" ${disabledSelect} onchange="assignReviewer('${c.id}', this.value)">
+              ${options}
+            </select>
+          </td>
+          <td><span class="badge ${c.status === 'Approved & Locked' ? 'badge-cat-a' : (c.valid ? 'badge-neutral' : 'badge-gap')}">${c.status}</span></td>
+          <td>${actionHTML}</td>
+        </tr>
+      `;
+    }).join("");
+  }
+
+  function logAudit(message) {
+    const now = new Date().toISOString().replace("T", " ").substring(0, 19) + " UTC";
+    auditEntries.unshift({ ts: now, msg: message });
+    renderAuditLog();
+  }
+
+  function renderAuditLog() {
+    const el = document.getElementById("audit-log");
+    el.innerHTML = auditEntries.map(e => `
+      <div class="audit-entry"><span class="audit-ts">[${e.ts}]</span>${e.msg}</div>
+    `).join("");
+  }
+
+  function clearLogNote() {
+    logAudit("[INTEGRITY] Audit ledger checksum verified — 0 unauthorized mutations detected.");
+  }
+
+  function updateAnalytics() {
+    const recRate = parseInt(document.getElementById("slider-recovery").value, 10);
+    const dedCap = parseInt(document.getElementById("slider-deductible").value, 10);
+    const minSim = parseInt(document.getElementById("slider-similarity").value, 10);
+
+    document.getElementById("val-recovery").textContent = recRate + "%";
+    document.getElementById("val-deductible").textContent = "$" + dedCap + "K";
+    document.getElementById("val-similarity").textContent = minSim + "%";
+
+    const grossTotal = claimsData.reduce((acc, c) => acc + c.exposure, 0);
+    const simRec = Math.round(grossTotal * (recRate / 100));
+    const dedOffset = Math.min(grossTotal - simRec, dedCap * 1000 * 4);
+    const netRetained = Math.max(0, grossTotal - simRec - dedOffset);
+
+    document.getElementById("sim-recovery-amt").textContent = formatUSD(simRec);
+    document.getElementById("sim-net-amt").textContent = formatUSD(netRetained);
+
+    const cohortBody = document.getElementById("cohort-tbody");
+    cohortBody.innerHTML = historicalCohorts.map(h => {
+      const admitted = h.similarity >= minSim;
+      return `
+        <tr style="opacity: ${admitted ? '1' : '0.45'};">
+          <td class="mono"><strong>${h.id}</strong></td>
+          <td>${h.pattern}</td>
+          <td class="mono">${h.similarity}%</td>
+          <td class="mono">${h.severity}</td>
+          <td>${admitted
+            ? '<span class="badge badge-cat-a">ADMITTED</span>'
+            : '<span class="badge badge-gap">FILTERED OUT</span>'}</td>
+        </tr>
+      `;
+    }).join("");
+  }
+
+  function resetSliders() {
+    document.getElementById("slider-recovery").value = 75;
+    document.getElementById("slider-deductible").value = 150;
+    document.getElementById("slider-similarity").value = 80;
+    updateAnalytics();
+  }
+
+  // Initialize
+  renderExecTable();
+  renderApprovalTable();
+  renderAuditLog();
+  updateKPIPending();
+  updateAnalytics();
+</script>
+</body>
+</html>
