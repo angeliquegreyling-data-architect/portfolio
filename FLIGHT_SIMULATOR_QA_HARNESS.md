@@ -28,10 +28,3 @@
 * **Expected Operational Outcome:** Compresses multi-month engineering builds into rapid Agile sprints while preventing hallucinations, silent logic drift, and Severity 1/2 runtime defects.
 
 ---
-
-## INTERACTIVE ECOSYSTEM DIRECTORY
-
-*   **Interactive Simulation Canvas:** [Launch Live Flight Simulator QA Harness](https://angeliquegreyling-data-architect.github.io/portfolio/flight-simulator-qa-harness_final.html)
-*   **Production Source Code Implementation:** [Review Pure HTML5/JavaScript Technical Script Logic]( flight-simulator-qa-harness_final.html)
-
-***
