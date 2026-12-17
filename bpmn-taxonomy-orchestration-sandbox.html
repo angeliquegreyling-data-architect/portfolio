@@ -1,0 +1,183 @@
+html
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BPMN Taxonomy Orchestration Sandbox</title>
+<style>
+:root{color-scheme:dark;--bg:#0b0f19;--card:#111827;--border:#1f2937;--cyan:#38bdf8;--green:#10b981;--muted:#94a3b8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#e5edf7;font:14px/1.5 system-ui,sans-serif}
+.wrap{max-width:1400px;margin:auto;padding:28px}
+.brand,.mono{font:11px ui-monospace,monospace;letter-spacing:.08em}
+.brand{color:var(--cyan);background:#082f49;padding:8px;border:1px solid #164e63;border-radius:5px;display:inline-block}
+h1{margin:14px 0 3px}.muted{color:var(--muted)}
+.top,.row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.status{color:var(--green)}
+nav{display:flex;border-bottom:1px solid var(--border);margin:20px 0}
+.tab{padding:12px;background:none;border:0;color:var(--muted);cursor:pointer}
+.tab.on{color:var(--cyan);border-bottom:2px solid var(--cyan)}
+.pane{display:none}.pane.on{display:block}
+.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:18px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:1.7fr .8fr;gap:12px}
+.lanes{display:grid;gap:7px}
+.lane{display:grid;grid-template-columns:160px 1fr;border:1px solid var(--border);background:#0b1220;border-radius:7px;min-height:80px}
+.lname{padding:12px;background:#131d2c;display:flex;align-items:center}
+.steps{display:flex;align-items:center;gap:8px;padding:10px;overflow:auto}
+.step,.sample{background:#172235;border:1px solid #334155;color:#e5edf7;border-radius:6px;padding:9px;cursor:pointer}
+.step{min-width:115px;text-align:left;font-size:11px}
+.step small{display:block;color:var(--muted);font:9px ui-monospace,monospace}
+.step:hover{border-color:var(--cyan)}
+.kv{border-top:1px solid var(--border);padding:10px 0}
+.kv b{display:block;color:var(--muted);font:10px ui-monospace,monospace}
+.pill{color:var(--cyan)}
+input,select,textarea{background:#0b1220;color:#e5edf7;border:1px solid #334155;border-radius:6px;padding:9px}
+.kpis,.samples{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:13px 0}
+.kpis{grid-template-columns:repeat(3,1fr)}
+.kpi{background:#0b1220;border:1px solid var(--border);padding:12px;border-radius:7px}
+.kpi strong{display:block;color:var(--cyan);font-size:22px}
+.kpi span{font:10px ui-monospace,monospace;color:var(--muted)}
+.filters{display:flex;gap:8px;margin:12px 0}
+.filters input{flex:1}
+.table{overflow:auto}
+table{border-collapse:collapse;width:100%;min-width:940px;font-size:11px}
+th,td{text-align:left;padding:9px;border-bottom:1px solid var(--border)}
+th{color:var(--muted);font:10px ui-monospace,monospace}
+td:last-child{color:#6ee7b7;font:10px ui-monospace,monospace}
+.sample{text-align:left}.sample b{display:block;color:var(--cyan);font-size:10px}
+.sim{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+textarea{width:100%;min-height:130px}
+.run{background:var(--cyan);border:0;border-radius:6px;padding:10px;margin-top:8px;cursor:pointer;font-weight:bold}
+.checks{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.check{border:1px solid var(--border);padding:8px;border-radius:6px;font:10px ui-monospace,monospace}
+.pass{color:var(--green)}.fail{color:#fb7185}
+.path{padding:9px;background:#0b1220;border-left:2px solid var(--cyan);margin:8px 0;font-size:11px}
+.score{font-size:24px;color:var(--cyan)}
+.decision{padding:10px;border:1px solid var(--green);border-radius:7px}
+.review{border-color:#f59e0b}
+footer{display:flex;justify-content:space-between;color:#64748b;margin-top:18px;font:10px ui-monospace,monospace}
+@media(max-width:850px){.grid,.sim{grid-template-columns:1fr}.samples{grid-template-columns:repeat(2,1fr)}.lane{grid-template-columns:1fr}.top{display:block}}
+@media(max-width:550px){.wrap{padding:14px}.filters{flex-wrap:wrap}.checks{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="top">
+  <div>
+    <span class="brand">SYSTEM 09 // WORKFLOW ORCHESTRATION &amp; DETERMINISTIC TAXONOMY SANDBOX</span>
+    <h1>Enterprise Incident Orchestration</h1>
+    <div class="muted">Vendor-neutral commercial property &amp; incident claims triage</div>
+  </div>
+  <div class="status">● ENGINE READY · RULESET v2.4</div>
+</header>
+<nav>
+  <button class="tab on" data-id="flow">01 · BPMN WORKFLOW</button>
+  <button class="tab" data-id="tax">02 · TAXONOMY EXPLORER</button>
+  <button class="tab" data-id="sim">03 · LIVE TRIAGE SIMULATOR</button>
+</nav>
+
+<section class="pane on" id="flow">
+<div class="card">
+  <div class="row"><div><div class="mono muted">BPMN 2.0 INSPIRED SWIMLANES</div><h2>As-Is vs. To-Be Workflow</h2></div><span class="pill" id="flowtag">TO-BE · ORCHESTRATED</span></div>
+  <p><label><input type="checkbox" id="mode" checked style="min-width:0"> As-Is Manual Process (48h SLA, High Rekeying) ↔ To-Be Orchestrated Process (Deterministic + AI Guardrails)</label></p>
+  <div class="grid"><div class="lanes" id="lanes"></div>
+  <aside class="card"><div class="mono muted">LIVE DETAIL INSPECTOR</div><h3 id="iname">Select a workflow step</h3>
+    <div class="kv"><b>Step Owner</b><span id="owner">—</span></div>
+    <div class="kv"><b>Deterministic vs. Probabilistic Type</b><span id="type">—</span></div>
+    <div class="kv"><b>Validation Rules Applied</b><span id="rules">—</span></div>
+    <div class="kv"><b>Failure / Exception Routing</b><span id="failure">—</span></div>
+  </aside></div>
+</div>
+</section>
+
+<section class="pane" id="tax">
+<div class="card">
+  <div class="mono muted">REFERENCE DATA · FIVE-TIER CONTROLLED VOCABULARY</div><h2>Deterministic Taxonomy Explorer</h2>
+  <div class="kpis">
+    <div class="kpi"><strong>2,557</strong><span>RECORDS VALIDATED</span></div>
+    <div class="kpi"><strong>0%</strong><span>UNALLOCATED RECORDS</span></div>
+    <div class="kpi"><strong>100%</strong><span>DETERMINISTIC AUDITABILITY</span></div>
+  </div>
+  <div class="filters"><input id="search" placeholder="Search paths, codes, or rule triggers">
+    <select id="domain"><option value="">All loss domains</option></select>
+    <select id="impact"><option value="">All impacts</option><option>Property Damage</option><option>Business Interruption</option><option>Third-Party Liability</option><option>Equipment Damage</option></select>
+  </div>
+  <div class="table"><table><thead><tr><th>Tier 1: Loss Domain</th><th>Tier 2: Peril / Event Category</th><th>Tier 3: Cause Mechanism</th><th>Tier 4: Asset / Coverage Impact</th><th>Tier 5: Deterministic Routing Code</th><th>Keyword / Rule Triggers</th></tr></thead><tbody id="rows"></tbody></table></div>
+</div>
+</section>
+
+<section class="pane" id="sim">
+<div class="card">
+  <div class="mono muted">LOCAL SIMULATION · DETERMINISTIC GATE + GUARDED CLASSIFICATION</div><h2>Live Triage &amp; Confidence Routing Simulator</h2>
+  <div class="samples" id="samples"></div>
+  <div class="sim"><div><textarea id="story" placeholder="Paste or type an incident narrative…"></textarea><button class="run" id="run">Run Triage Engine →</button></div><div class="card" id="result">Awaiting narrative.</div></div>
+</div>
+</section>
+<footer><span>WORKFLOW ORCHESTRATION / TAXONOMY SANDBOX</span><span>PROTOTYPE v1.0 · RULESET 2.4</span></footer>
+</main>
+
+<script>
+const D=[
+["Property Damage","Water / Escape of Water","Pressurized pipe burst","Building fabric · Property Damage","PROP-WAT-PIPE-001","pipe burst; burst pipe; water line; pressurized pipe"],
+["Property Damage","Water / Escape of Water","Plumbing joint or fitting failure","Building fabric · Property Damage","PROP-WAT-PLMB-002","leaking joint; fitting failure; plumbing leak"],
+["Property Damage","Weather / Storm Wind","Wind uplift or impact","Roof and external envelope · Property Damage","PROP-WTH-WIND-010","storm wind; wind gust; roof uplift; wind-borne debris"],
+["Property Damage","Weather / Flood","Surface water ingress","Ground-floor contents · Property Damage","PROP-WTH-FLUD-011","flood water; surface water; inundation; flood ingress"],
+["Property Damage","Fire / Electrical Fault","Electrical short circuit","Electrical installation · Property Damage","PROP-FIR-ELEC-020","electrical fault; short circuit; arcing; wiring"],
+["Property Damage","Fire / Combustion","Uncontrolled ignition","Building and contents · Property Damage","PROP-FIR-IGN-021","fire; flame; smoke damage; ignition"],
+["Equipment Damage","Machinery Breakdown","Bearing / rotating assembly failure","Plant and machinery · Equipment Damage","EQP-MECH-BRG-030","bearing failure; seized motor; rotating equipment"],
+["Equipment Damage","Machinery Breakdown","Hydraulic / pressure system failure","Plant and machinery · Equipment Damage","EQP-MECH-HYD-031","hydraulic failure; pressure loss; pump breakdown"],
+["Business Interruption","Utility Interruption","External grid supply outage","Operations · Business Interruption","BI-UTIL-GRID-040","grid outage; power interruption; utility failure"],
+["Third-Party Liability","Third-Party Liability","Premises injury allegation","Legal liability · Third-Party Liability","TPL-PREM-INJ-050","visitor injury; slip and fall; bodily injury; premises"],
+["Third-Party Liability","Third-Party Liability","Third-party property damage","Legal liability · Third-Party Liability","TPL-PROP-DMG-051","third-party property; damaged vehicle; neighboring property"],
+["Property Damage","Weather / Hail","Hail impact to roof or glazing","Roof and glazing · Property Damage","PROP-WTH-HAIL-012","hail; hailstones; impact marks; broken skylight"]];
+const laneNames=["Customer / Broker","Intake & Deterministic Gate","AI Extraction & Classification Engine","Human Exception Queue","Core Policy / ERP System"];
+const F=[
+[[["Submit incident notice","Portal / broker"],["Attach evidence","Files + metadata"]],[["Register case","ID + timestamp"],["Policy & field gate","Format + fields"],["Threshold decision","Rule branch"]],[["Extract entities","Guarded NLP"],["Classify loss path","5-tier map"],["Score confidence","Threshold"]],[["Review exception","Analyst"],["Resolve ambiguity","Rationale"]],[["Post validated claim","Idempotent API"],["Acknowledge","ERP reference"]]],
+[[["Email / phone report","Unstructured"],["Send attachments","Multiple channels"]],[["Manual data entry","Rekey intake"],["Look up policy","Manual search"],["Request missing data","Email follow-up"]],[["Manual review","No extraction rules"],["Free-text coding","Variable labels"]],[["Backlog queue","Variable priority"],["Rekey corrections","Double handling"]],[["Manual ERP entry","Duplicate risk"],["Confirm receipt","Delayed response"]]]];
+function draw(){
+ let n=mode.checked?0:1;flowtag.textContent=n?"AS-IS · MANUAL":"TO-BE · ORCHESTRATED";
+ lanes.innerHTML=laneNames.map((x,i)=>'<div class="lane"><div class="lname">'+x+'</div><div class="steps">'+F[n][i].map((s,j)=>'<button class="step" data-i="'+i+'" data-name="'+s[0]+'">'+s[0]+'<small>'+s[1]+'</small></button>'+(j<F[n][i].length-1?" → ":"")).join("")+'</div></div>').join("");
+ document.querySelectorAll(".step").forEach(b=>b.onclick=()=>{
+  let i=+b.dataset.i;iname.textContent=b.dataset.name;owner.textContent=laneNames[i];
+  type.textContent=n?"Manual / variable":i===2?"Probabilistic with deterministic mapping":"Deterministic";
+  rules.textContent=["Reporter identity and attachment metadata","Policy format, mandatory fields, coverage and threshold","Entity normalization, mapped taxonomy, confidence bands","Evidence review and rationale capture","Idempotency, schema, policy linkage and acknowledgment"][i];
+  failure.textContent=i===4?"Safe retry, then integration exception queue.":"Gate or confidence failure routed to Human Exception Queue."
+ });
+}
+mode.onchange=draw;draw();
+let domains=[...new Set(D.map(x=>x[0]))];domain.innerHTML+=[...domains].map(x=>'<option>'+x+'</option>').join("");
+function render(){
+ let q=search.value.toLowerCase(),d=domain.value,a=impact.value;
+ let v=D.filter(x=>(!d||x[0]===d)&&(!a||x[3].includes(a))&&x.join(" ").toLowerCase().includes(q));
+ rows.innerHTML=v.map(x=>'<tr>'+x.slice(0,5).map((y,i)=>'<td><span class="mono muted">T'+(i+1)+'</span> '+y+'</td>').join("")+'<td>'+x[5]+'</td></tr>').join("")||'<tr><td colspan="6">No matching taxonomy paths.</td></tr>';
+}
+search.oninput=render;domain.onchange=render;impact.onchange=render;render();
+let C=[
+["PIPE BURST · HIGH","Policy ID: CP-482901. At 09:15 on 14 May, a pressurized pipe burst in the third-floor plant room. Water damaged ceiling panels and stock. Estimated loss 18,500."],
+["STORM + FLOOD · AMBIGUOUS","Policy ID: CP-773104. Overnight storm brought strong winds and heavy rain. Water entered warehouse, roof panels displaced, possible nearby stream overflow. Stock and machinery affected; loss amount pending."],
+["ELECTRICAL FIRE","Policy ID: CP-119305. Smoke and fire damage occurred in electrical switch room after an electrical fault and short circuit. Repair estimate approximately 42,000."],
+["MISSING POLICY ID","A pipe burst in our ground floor stockroom this morning and damaged goods. Please open a claim; policy number is missing from this report."]];
+samples.innerHTML=C.map((x,i)=>'<button class="sample" data-i="'+i+'"><b>SCENARIO 0'+(i+1)+' · '+x[0]+'</b>Click to load sample</button>').join("");
+document.querySelectorAll(".sample").forEach(b=>b.onclick=()=>story.value=C[+b.dataset.i][1]);
+function triage(){
+ let t=story.value.trim(),l=t.toLowerCase(),p=(t.match(/\b[A-Z]{1,4}-\d{5,8}\b/i)||[])[0]||"";
+ let g1=!!p,g2=!!t&&/(damage|burst|leak|fire|storm|flood|injur|breakdown|outage|fault|claim|loss)/i.test(t),g3=t.length>=35;
+ let rank=D.map(x=>[x,x[5].split(";").filter(k=>l.includes(k.trim())).length]).sort((a,b)=>b[1]-a[1]),x=rank[0][1]?rank[0][0]:null;
+ let st=/storm|wind|roof|gust/i.test(l),fl=/flood|overflow|water entered/i.test(l),amb=st&&fl;
+ let score=x?Math.min(98,70+rank[0][1]*12-(amb?4:0)):40;
+ if(rank[1][1]&&rank[1][1]>=rank[0][1]-1)score-=9;
+ let pass=g1&&g2&&g3,s=pass?score:0,tier=!pass?"NONE / GATE FAIL":s>=85?"HIGH":s>=65?"MEDIUM":"LOW";
+ let straight=pass&&s>=85&&x&&!amb;
+ let reason=!g1?"Policy format check failed: missing CP-###### policy ID.":!g2?"Mandatory fields check failed: incident indicator missing.":!g3?"Threshold check failed: narrative below 35 characters.":!x?"No approved keyword/rule path matched.":amb?"Ambiguous storm/wind and flood signals require human confirmation.":s<85?"Confidence below 85% threshold ("+s+"%); human review required.":"All gates passed and unique high-confidence path mapped.";
+ let c=[["Policy Format Check",g1,g1?"Matched "+p:"No valid policy ID"],["Mandatory Fields Check",g2,g2?"Incident and narrative present":"Incident indicator missing"],["Threshold Check",g3,g3?"Narrative threshold met":"Below 35 characters"]];
+ result.innerHTML='<div class="mono muted">DETERMINISTIC GATE CHECKS</div><div class="checks">'+c.map(y=>'<div class="check"><b class="'+(y[1]?"pass":"fail")+'">'+(y[1]?"PASS":"FAIL")+' · '+y[0]+'</b><br>'+y[2]+'</div>').join("")+'</div><div class="mono muted" style="margin-top:12px">EXTRACTED ENTITIES</div>'+(p?"Policy "+p+" · ":"")+(st?"Storm/wind · ":"")+(fl?"Flood/water ingress · ":"")+"Incident narrative<div class=\"mono muted\" style=\"margin-top:12px\">ASSIGNED FIVE-TIER TAXONOMY PATH</div><div class=\"path\">"+(x?x.slice(0,5).join(" › "):"No approved path assigned")+'</div><div class="muted">Triggers: '+(x?x[5]:"No matching rule trigger")+'</div><div class="row"><div><div class="mono muted">CONFIDENCE SCORE</div><div class="score">'+(pass?s+"%":"—")+'</div></div><span class="pill">'+tier+'</span></div><div class="decision '+(!straight?"review":"")+'"><b>'+(straight?"Straight-Through Core ERP Ingestion":"Routed to Human Exception Review Queue")+'</b><br>Audit reason: '+reason+'</div>';
+}
+run.onclick=triage;
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll(".tab,.pane").forEach(x=>x.classList.remove("on"));
+ b.classList.add("on");document.getElementById(b.dataset.id).classList.add("on");
+});
+</script>
+</body>
+</html>
