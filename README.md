@@ -75,6 +75,11 @@ Operating as an AI-augmented solutions engineer, I maximize development velocity
     * *Core Architecture:* Backend-independent enterprise decision intelligence platform isolating front-end analytics behind typed service adapters over a 3NF relational store, paired with constrained AI executive summarization and human-in-the-loop sign-off gates.
     * *Interactive Sandbox Prototype:* [Launch Live Fleet Warranty Triage Sandbox](https://angeliquegreyling-data-architect.github.io/portfolio/fleet-warranty-triage-sandbox.html)
     * *Source Code Implementation:* [Review Pure HTML5/JavaScript Technical Script Logic](fleet-warranty-triage-sandbox.html)
+  
+9. Workflow Orchestration & Deterministic Taxonomy Sandbox: [BPMN-TAXONOMY-ORCHESTRATION-SANDBOX](BPMN_TAXONOMY_ORCHESTRATION_SANDBOX.md)
+    * *Core Architecture:* End-to-end BPMN 2.0 workflow orchestration and deterministic triage engine enforcing hard pre-validation rule gates before guarded NLP classification across a 5-tier mutually exclusive taxonomy and confidence-tiered exception routing.
+    * *Interactive Sandbox Prototype:* [Launch Live BPMN & Taxonomy Orchestration Sandbox](https://angeliquegreyling-data-architect.github.io/portfolio/bpmn-taxonomy-orchestration-sandbox)
+    * *Source Code Implementation:* [Review Pure HTML5/JavaScript Technical Script Logic](bpmn-taxonomy-orchestration-sandbox.html)
 
 ---
 
