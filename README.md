@@ -123,3 +123,33 @@ Engaged as Lead Data Architect & Solutions Engineer to formalize the foundationa
 - **AI-Augmented Agile Execution & Zero-Defect Handover:** Directed a structured, multi-gate Agile sprint to refactor the prototype into a strictly typed, backend-independent React and TypeScript application using dependency-injected service adapters ready for seamless GCP and PostgreSQL integration - achieving 100% on-time milestone delivery with zero Severity 1 or Severity 2 defects across 2,000+ automated QA assertions.
   
 ---
+
+#### Case Study 4: Commercial Property FNOL Orchestration & Deterministic Taxonomy
+- **Corporate Client:** Specialty Commercial Property InsurTech Platform (NDA-Protected)
+- **Target Environment Scale:** End-to-End First Notice of Loss (FNOL) Intake & Multi-Tier Loss Classification
+- **Classification & Quality Metric:** 2,557 Historical Claims Validated (0% Unallocated Records; 79.5% Upstream Catastrophe-Code Gap Surfaced)
+- **Primary Tech Stack:** BPMN 2.0 Process Architecture, Deterministic Rule Gates, Confidence-Tiered LLM Extraction, Hierarchical Classification Taxonomies
+
+##### 1. Operational Context & Intake Bottleneck
+Engaged to re-engineer a manual, error-prone commercial property claims intake workflow where handlers manually rekeyed unstructured loss notifications, performed repetitive policy and sanctions checks, and classified claims inconsistently across disparate peril categories.
+
+##### 2. Technical Execution & Engineering Rationale
+- **BPMN 2.0 Orchestration & Deterministic Guardrails:** Designed the As-Is and To-Be BPMN 2.0 swimlane workflows alongside 12 formal functional requirements, explicitly separating deterministic validation gates (mandatory schema checks, policy verification, and financial thresholds) from probabilistic LLM narrative extraction - enforcing a four-tier confidence router (`HIGH`, `MEDIUM`, `LOW`, `NONE`) to automate straight-through processing while routing ambiguous cases to human review queues.
+- **5-Tier Deterministic Taxonomy Design:** Engineered a mutually exclusive 5-tier loss classification taxonomy and validated it across 2,557 historical claims with zero allocation errors, exposing a 79.5% upstream catastrophe-code omission rate before core ingestion.
+  
+---
+
+#### Case Study 5: Global Employee Wellbeing Telemetry & KPI Integrity Diagnostics
+- **Corporate Client:** Global Employee Wellbeing & Assistance Platform (NDA-Protected)
+- **Target Environment Scale:** Multi-Country Clinical & Engagement Telemetry (12,000+ Service Sessions)
+- **Telemetry & KPI Diagnostic Metric:** 85%+ Missing Post-Assessment Data Gap Isolated (Denominator-Corrected Clinical Reporting)
+- **Primary Tech Stack:** Power BI Semantic Modeling, Advanced DAX, Power Query Multi-Source Normalization, Forensic Data Profiling
+
+##### 1. Operational Context & Reporting Distortion
+Engaged to audit and rebuild executive analytics across a global employee wellbeing platform spanning multiple countries and heterogeneous source extracts. Despite a 98.4% session engagement rate, headline reporting showed an unusually low 7.7% clinical improvement rate, creating confusion for executive leadership and client account teams.
+
+##### 2. Technical Execution & Engineering Rationale
+- **Forensic Telemetry Profiling & Schema Normalization:** Normalized heterogeneous regional exports and non-standard identifiers into a unified star schema in Power Query, profiling `PRE` and `POST` assessment timestamps across more than 12,000 sessions - uncovering that over 85% of closed cases lacked recorded `POST` assessment scores, artificially depressing the headline ratio.
+- **Denominator-Corrected DAX Architecture:** Re-engineered the semantic layer to calculate clinical improvement strictly across validated closed cases with paired `PRE` and `POST` scores, capped percentage edge cases at 100%, and introduced a `Post-Assessment Completion Rate` operational KPI so leadership could resolve the upstream capture gap.
+  
+---
