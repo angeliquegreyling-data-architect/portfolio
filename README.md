@@ -83,7 +83,7 @@ Operating as an AI-augmented solutions engineer, I maximize development velocity
 
  10. Telemetry Normalization & KPI Integrity Sandbox: [WELLBEING-TELEMETRY-DIAGNOSTICS-SANDBOX](WELLBEING_TELEMETRY_DIAGNOSTICS_SANDBOX.md)
     * *Core Architecture:* Multi-country clinical and engagement telemetry audit platform normalizing heterogeneous regional extracts into a unified star schema, enforcing denominator-corrected paired-assessment DAX semantics, and applying deterministic chronology and `MIN(100%)` ceiling guardrails.
-    * *Interactive Sandbox Prototype:* [Launch Live Wellbeing Telemetry Diagnostics Sandbox](https://github.com/angeliquegreyling-data-architect/portfolio/wellbeing-telemetry-diagnostics-sandbox)
+    * *Interactive Sandbox Prototype:* [Launch Live Wellbeing Telemetry Diagnostics Sandbox](https://angeliquegreyling-data-architect.github.io/portfolio/ wellbeing-telemetry-diagnostics-sandbox.html)
     * *Source Code Implementation:* [Review Pure HTML5/JavaScript Technical Script Logic](https://github.com/angeliquegreyling-data-architect/portfolio/blob/main/wellbeing-telemetry-diagnostics-sandbox.html)
 
 ---
