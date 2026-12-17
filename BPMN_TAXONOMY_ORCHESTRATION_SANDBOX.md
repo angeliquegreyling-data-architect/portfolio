@@ -3,7 +3,6 @@
 - **Status:** Approved / Production Reference Blueprint
 - **Architect:** Angelique Greyling (Principal Solutions Engineer)
 - **Scoping Context:** End-to-End FNOL Orchestration & 5-Tier Loss Classification (2,557 Historical Claims Validated)
-- **Live Interactive Prototype:** [Launch BPMN & Taxonomy Orchestration Sandbox](https://angeliquegreyling-data-architect.github.io/portfolio/bpmn-taxonomy-orchestration-sandbox)
 
 ---
 
