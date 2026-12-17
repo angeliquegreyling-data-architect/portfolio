@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADR: Workflow Orchestration &amp; Deterministic Taxonomy | Angelique Greyling</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- =========================================================
+         HEADER
+    ========================================================== -->
+    <header class="site-header">
+        <div class="header-content">
+            <div class="title-block">
+                <p class="eyebrow">SYSTEM LOG // SYSTEM 09</p>
+                <h1>Architecture Decision Record: Workflow Orchestration &amp; Deterministic Taxonomy</h1>
+                <p class="professional-title">Commercial Property &amp; Enterprise Incident Claims Triage Platform</p>
+                <div class="contact-details">
+                    <span><strong>Architect:</strong> Angelique Greyling (Principal Solutions Engineer)</span>
+                    <span class="separator">|</span>
+                    <span><strong>Scoping Context:</strong> End-to-End FNOL Orchestration &amp; 5-Tier Classification (2,557 Claims Validated)</span>
+                </div>
+            </div>
+            <div class="system-clock">
+                <span class="clock-label">STATUS</span>
+                <span class="status-badge" style="background: rgba(34, 211, 238, 0.1); border-color: var(--cyan); color: var(--cyan);">APPROVED / PRODUCTION</span>
+                <a href="bpmn-taxonomy-orchestration-sandbox.html" target="_blank" style="display: inline-block; margin-top: 0.75rem; padding: 0.45rem 0.85rem; background: rgba(34, 211, 238, 0.14); border: 1px solid var(--cyan); border-radius: 6px; color: var(--cyan); font-family: monospace; font-size: 0.8rem; text-decoration: none;">LAUNCH INTERACTIVE SANDBOX &rarr;</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- =========================================================
+         MAIN CONTENT
+    ========================================================== -->
+    <main>
+        <!-- SYSTEM CONTEXT & ORCHESTRATION TOPOLOGY -->
+        <section class="content-section">
+            <div class="section-heading">
+                <p class="section-label">01 // TOPOLOGY MAP</p>
+                <h2>System Context &amp; Orchestration Topology</h2>
+            </div>
+            <div style="background: var(--card-background); border: 1px solid var(--border); padding: 2rem; border-radius: var(--card-radius); font-family: monospace; white-space: pre; overflow-x: auto; color: var(--cyan); line-height: 1.4; font-size: 0.9rem;">
+ [CUSTOMER / BROKER INTAKE] ──► (Unstructured FNOL + Policy Metadata)
+             │
+             ▼
+ [DETERMINISTIC RULE GATES] ──(Format / Field / Threshold Fail)──► [HUMAN EXCEPTION QUEUE]
+             │ (Pass)                                                      ▲
+             ▼                                                             │
+ [GUARDED NLP CLASSIFIER]   ──► [5-TIER CONTROLLED TAXONOMY]               │
+             │                                                             │
+             ▼                                                             │
+ [CONFIDENCE POLICY ROUTER] ──(Ambiguous / Multi-Peril / &lt; 85%) ───────────┘
+             │ (HIGH &gt;= 85% &amp; Single Unambiguous Peril)
+             ▼
+ [CORE POLICY / ERP LEDGER] ──► (Idempotent Commit + Immutable Audit Trail)</div>
+        </section>
+        <!-- ADR-001 -->
+        <section class="content-section">
+            <div class="section-heading">
+                <p class="section-label">02 // ARCHITECTURE DESIGN DECISION</p>
+                <h2>ADR-001: Separating Deterministic Pre-Validation Gates from Probabilistic AI</h2>
+            </div>
+            <div class="profile-content" style="border-left-color: var(--violet);">
+                <div style="margin-bottom: 2rem;">
+                    <h4 style="color: var(--cyan); font-size: 1.1rem; margin-bottom: 0.5rem;">1. Context &amp; Structural Friction</h4>
+                    <p>Legacy commercial property claims intake required handlers to manually rekey unstructured loss notifications across disconnected screens, verify policy identifiers manually, and assign peril codes via subjective free-text dropdowns. This created 48-hour+ intake bottlenecks and allowed a 79.5% upstream catastrophe-code omission rate to enter downstream reporting.</p>
+                </div>
+                
+                <div style="margin-bottom: 2rem;">
+                    <h4 style="color: var(--cyan); font-size: 1.1rem; margin-bottom: 0.5rem;">2. Evaluated Alternatives</h4>
+                    <p style="margin-bottom: 0.75rem;"><strong>Option A: End-to-End LLM Agent Ingestion.</strong> Pass raw incoming claim narratives and policy lookups directly to an unconstrained Large Language Model to extract entities and trigger core ERP claim creation. (Rejected due to hallucination risk on policy validity, non-deterministic threshold enforcement, and lack of regulatory auditability).</p>
+                    <p><strong>Option B: Pure Rules-Based Regex Ingestion.</strong> Rely solely on rigid keyword matching without natural language entity normalization. (Rejected due to high false-negative rates across varied broker and insured phrasing).</p>
+                </div>
+
+                <div>
+                    <h4 style="color: var(--cyan); font-size: 1.1rem; margin-bottom: 0.5rem;">3. Architectural Justification &amp; Trade-Off Mitigation</h4>
+                    <p>Probabilistic AI was explicitly banned from making policy-validity or financial-authority decisions. The pipeline was decoupled into two sequential layers: a zero-LLM <strong>Deterministic Pre-Validation Gate</strong> (enforcing <code>CP-######</code> policy format, mandatory incident indicators, and minimum narrative completeness) followed by a <strong>Guarded NLP Classifier</strong> constrained strictly to pre-approved vocabulary paths. Any gate failure hard-stops automated ERP ingestion and routes to the Human Exception Queue with an explicit audit reason.</p>
+                </div>
+            </div>
+        </section>
+        <!-- ADR-002 -->
+        <section class="content-section">
+            <div class="section-heading">
+                <p class="section-label">03 // CONTROLLED VOCABULARY ENGINEERING</p>
+                <h2>ADR-002: Enforcing a 5-Tier Mutually Exclusive Loss Classification Taxonomy</h2>
+            </div>
+            <div class="profile-content">
+                <div style="margin-bottom: 2rem;">
+                    <h4 style="color: var(--cyan); font-size: 1.1rem; margin-bottom: 0.5rem;">1. Context &amp; Structural Friction</h4>
+                    <p>Historical claims records suffered from overlapping, inconsistent peril labels where identical physical events (such as pressurized pipe bursts versus surface water flood ingress) were tagged inconsistently across regional handlers, distorting loss-ratio analytics and reinsurance bordereaux reporting.</p>
+                </div>
+
+                <div style="margin-bottom: 2rem;">
+                    <h4 style="color: var(--cyan); font-size: 1.1rem; margin-bottom: 0.5rem;">2. Evaluated Alternatives</h4>
+                    <p style="margin-bottom: 0.75rem;"><strong>Option A: Flat Two-Level Peril Dropdown.</strong> Retain a simplified Domain and Peril lookup table with free-text notes for root cause. (Rejected: Preserves root-cause ambiguity and prevents automated downstream routing by asset or coverage impact).</p>
+                    <p><strong>Option B: Unsupervised Topic Clustering.</strong> Allow ML clustering to dynamically group historical losses into emergent categories. (Rejected: Violates actuarial stability and breaks year-over-year portfolio comparability).</p>
+                </div>
+                
+                <div>
+                    <h4 style="color: var(--cyan); font-size: 1.1rem; margin-bottom: 0.5rem;">3. Architectural Justification &amp; Trade-Off Mitigation</h4>
+                    <p>Engineered a deterministic <strong>5-Tier Controlled Vocabulary</strong> (<code>Tier 1: Loss Domain</code> &rarr; <code>Tier 2: Peril / Event Category</code> &rarr; <code>Tier 3: Cause Mechanism</code> &rarr; <code>Tier 4: Asset / Coverage Impact</code> &rarr; <code>Tier 5: Deterministic Routing Code</code>). Validated across <strong>2,557 historical claims</strong> with <strong>0% unallocated records</strong>, guaranteeing 100% deterministic auditability and eliminating downstream reserve restatements caused by ambiguous peril coding.</p>
+                </div>
+            </div>
+        </section>
+        <!-- ADR-003 -->
+        <section class="content-section">
+            <div class="section-heading">
+                <p class="section-label">04 // EXCEPTION ISOLATION &amp; GOVERNANCE</p>
+                <h2>ADR-003: Four-Tier Confidence Routing &amp; Human-IN-the-Loop Exception Isolation</h2>
+            </div>
+            <div class="profile-content" style="border-left-color: var(--violet);">
+                <div style="margin-bottom: 2rem;">
+                    <h4 style="color: var(--cyan); font-size: 1.1rem; margin-bottom: 0.5rem;">1. Context &amp; Structural Friction</h4>
+                    <p>Complex commercial property incidents frequently involve compounding perils (e.g., storm wind roof uplift combined with surface water flood ingress). Automatically committing multi-peril or low-confidence extractions into the core ERP ledger introduces silent coverage allocation errors that require costly manual reopening.</p>
+                </div>
+
+                <div style="margin-bottom: 2rem;">
+                    <h4 style="color: var(--cyan); font-size: 1.1rem; margin-bottom: 0.5rem;">2. Architectural Resolution</h4>
+                    <p>Implemented a deterministic <strong>Confidence Policy Router</strong> (<code>HIGH</code>, <code>MEDIUM</code>, <code>LOW</code>, <code>NONE / GATE FAIL</code>) paired with multi-peril conflict detection. Straight-through core ERP ingestion is permitted <em>only</em> when all deterministic gates pass, a single unambiguous taxonomy path matches, and confidence reaches <strong>&ge; 85% (HIGH)</strong>.</p>
+                </div>
+
+                <div>
+                    <h4 style="color: var(--cyan); font-size: 1.1rem; margin-bottom: 0.5rem;">3. Consequence Assessment</h4>
+                    <p>Ambiguous multi-peril narratives (such as simultaneous storm wind and flood signals) and low-confidence records (&lt; 85%) are automatically intercepted and routed to the <strong>Human Exception Review Queue</strong> with full trigger provenance and audit rationale attached—eliminating silent classification drift while automating straight-through processing for clean, unambiguous claims.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- =========================================================
+         FOOTER
+    ========================================================== -->
+    <footer class="site-footer">
+        <p>ANGELIQUE GREYLING | SOLUTIONS PORTFOLIO SYSTEM LOGS</p>
+    </footer>
+</body>
+</html>
