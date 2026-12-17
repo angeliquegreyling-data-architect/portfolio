@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADR: Telemetry Normalization &amp; KPI Integrity | Angelique Greyling</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- =========================================================
+         HEADER
+    ========================================================== -->
+    <header class="site-header">
+        <div class="header-content">
+            <div class="title-block">
+                <p class="eyebrow">SYSTEM LOG // SYSTEM 10</p>
+                <h1>Architecture Decision Record: Telemetry Normalization &amp; KPI Integrity</h1>
+                <p class="professional-title">Global Employee Wellbeing &amp; Clinical Assistance Platform</p>
+                <div class="contact-details">
+                    <span><strong>Architect:</strong> Angelique Greyling (Principal Solutions Engineer)</span>
+                    <span class="separator">|</span>
+                    <span><strong>Scoping Context:</strong> Multi-Country Clinical &amp; Engagement Telemetry (12,480+ Service Sessions Profiled)</span>
+                </div>
+            </div>
+            <div class="system-clock">
+                <span class="clock-label">STATUS</span>
+                <span class="status-badge" style="background: rgba(34, 211, 238, 0.1); border-color: var(--cyan); color: var(--cyan);">APPROVED / PRODUCTION</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- =========================================================
+         MAIN CONTENT
+    ========================================================== -->
+    <main>
+        <!-- SYSTEM CONTEXT & SEMANTIC PIPELINE TOPOLOGY -->
+        <section class="content-section">
+            <div class="section-heading">
+                <p class="section-label">01 // TOPOLOGY MAP</p>
+                <h2>System Context &amp; Semantic Pipeline Topology</h2>
+            </div>
+            <div style="background: var(--card-background); border: 1px solid var(--border); padding: 2rem; border-radius: var(--card-radius); font-family: monospace; white-space: pre; overflow-x: auto; color: var(--cyan); line-height: 1.4; font-size: 0.9rem;">
+ [REGIONAL EXTRACTS: EMEA / NA / APAC / LATAM] ──► (Heterogeneous CSV, XLSX &amp; JSON Feeds)
+                       │
+                       ▼
+ [POWER QUERY NORMALIZATION LAYER] ──► • Delimiter, Locale &amp; Date Canonicalization
+                                        • Unmerged Headers &amp; Numeric Likert Coercion
+                                        • Unified Star Schema (FactSessions + DimRegion)
+                       │
+                       ▼
+ [FORENSIC PRE/POST AUDIT GATE] ──(Missing POST_TS / POST_SCORE: 85.9% Gap)──► [CAPTURE GAP KPI]
+                       │ (Validated Paired PRE + POST Cohort: 14.1%)
+                       ▼
+ [DENOMINATOR-CORRECTED DAX ENGINE] ──► • Paired-Cohort Improvement Ratio (54.8%)
+                                         • Chronology Validation (POST &gt;= PRE)
+                                         • Hard Ceiling Guardrail: MIN(100%, Ratio)</div>
+        </section>
+        <!-- ADR-001 -->
+        <section class="content-section">
+            <div class="section-heading">
+                <p class="section-label">02 // ARCHITECTURE DESIGN DECISION</p>
+                <h2>ADR-001: Denominator-Corrected DAX Semantics Over Unfiltered Session Counts</h2>
+            </div>
+            <div class="profile-content" style="border-left-color: var(--violet);">
+                <div style="margin-bottom: 2rem;">
+                    <h4 style="color: var(--cyan); font-size: 1.1rem; margin-bottom: 0.5rem;">1. Context &amp; Structural Friction</h4>
+                    <p>Executive dashboards across a global employee wellbeing platform displayed a headline <strong>98.4% session engagement rate</strong> alongside an alarmingly low <strong>7.7% clinical improvement rate</strong>. Forensic profiling across <strong>12,480 closed sessions</strong> revealed that legacy DAX measures divided clinically improved cases by <em>all</em> closed sessions—treating the <strong>85.9% of cases lacking recorded POST-assessment scores</strong> as clinical failures rather than unmeasured completions.</p>
+                </div>
+                
+                <div style="margin-bottom: 2rem;">
+                    <h4 style="color: var(--cyan); font-size: 1.1rem; margin-bottom: 0.5rem;">2. Evaluated Alternatives</h4>
+                    <p style="margin-bottom: 0.75rem;"><strong>Option A: Impute Missing POST Scores via Regional Averages.</strong> Backfill missing <code>POST_SCORE</code> fields using regional mean improvement curves. (Rejected: Violates clinical auditability and fabricates patient outcome records).</p>
+                    <p><strong>Option B: Retain Legacy Ratio with Footnote Disclaimers.</strong> Keep the 7.7% headline KPI and add dashboard footnotes explaining missing survey data. (Rejected: Executive stakeholders and enterprise client account teams repeatedly misinterpreted the headline figure as clinical underperformance).</p>
+                </div>
+
+                <div>
+                    <h4 style="color: var(--cyan); font-size: 1.1rem; margin-bottom: 0.5rem;">3. Architectural Justification &amp; Trade-Off Mitigation</h4>
+                    <p>Unfiltered denominator ratios were decommissioned. The DAX semantic layer was re-engineered to enforce a strict <strong>Paired-Assessment Cohort Filter</strong> (<code>NOT ISBLANK(PRE_SCORE) &amp;&amp; NOT ISBLANK(POST_SCORE)</code>), isolating true clinical efficacy (<strong>54.8%</strong> across validated paired cohorts) while elevating the upstream capture gap into a dedicated, first-class operational metric: <strong>Post-Assessment Completion Rate (14.1%)</strong>.</p>
+                </div>
+            </div>
+        </section>
+        <!-- ADR-002 -->
+        <section class="content-section">
+            <div class="section-heading">
+                <p class="section-label">03 // DATA INTAKE &amp; SCHEMA NORMALIZATION</p>
+                <h2>ADR-002: Power Query Regional Extract Normalization &amp; Star-Schema Consolidation</h2>
+            </div>
+            <div class="profile-content">
+                <div style="margin-bottom: 2rem;">
+                    <h4 style="color: var(--cyan); font-size: 1.1rem; margin-bottom: 0.5rem;">1. Context &amp; Structural Friction</h4>
+                    <p>Regional clinical operations exported engagement telemetry in incompatible schemas: EMEA generated semicolon-delimited CSVs with <code>DD/MM/YYYY</code> timestamps, APAC exported multi-row merged XLSX workbooks, North America emitted nested JSON arrays with duplicate session UUIDs, and LATAM encoded clinical scores as text strings (<code>"4 - Good"</code>). Direct ingestion caused silent type coercion failures and cross-region double counting.</p>
+                </div>
+
+                <div style="margin-bottom: 2rem;">
+                    <h4 style="color: var(--cyan); font-size: 1.1rem; margin-bottom: 0.5rem;">2. Evaluated Alternatives</h4>
+                    <p><strong>Option A: Maintain Separate Regional Power BI Datasets.</strong> Build four region-specific semantic models with manual executive roll-up spreadsheets. (Rejected: High maintenance overhead, inconsistent KPI definitions across regions, and manual consolidation latency).</p>
+                </div>
+                
+                <div>
+                    <h4 style="color: var(--cyan); font-size: 1.1rem; margin-bottom: 0.5rem;">3. Architectural Justification &amp; Trade-Off Mitigation</h4>
+                    <p>Implemented a unified <strong>Power Query Normalization &amp; Star-Schema Pipeline</strong> that canonicalizes regional date formats, flattens merged workbook headers, deduplicates composite session keys, coerces text-encoded Likert strings into validated integers, and loads into a clean relational star schema (<code>FactSessions</code>, <code>DimRegion</code>, <code>DimAssessmentStatus</code>) with <strong>100% referential integrity</strong>.</p>
+                </div>
+            </div>
+        </section>
+        <!-- ADR-003 -->
+        <section class="content-section">
+            <div class="section-heading">
+                <p class="section-label">04 // SEMANTIC GOVERNANCE &amp; BOUNDARY CAPS</p>
+                <h2>ADR-003: Deterministic Percentage Ceiling Guardrails (MIN(100%)) &amp; Chronology Gates</h2>
+            </div>
+            <div class="profile-content" style="border-left-color: var(--violet);">
+                <div style="margin-bottom: 2rem;">
+                    <h4 style="color: var(--cyan); font-size: 1.1rem; margin-bottom: 0.5rem;">1. Context &amp; Structural Friction</h4>
+                    <p>In small regional cohorts or late-synced manual uploads, out-of-order timestamps (<code>POST_TS &lt; PRE_TS</code>) and duplicate reassessment rows occasionally pushed raw percentage-change formulas above <strong>100%</strong>, undermining stakeholder trust during executive reviews.</p>
+                </div>
+
+                <div style="margin-bottom: 2rem;">
+                    <h4 style="color: var(--cyan); font-size: 1.1rem; margin-bottom: 0.5rem;">2. Architectural Resolution</h4>
+                    <p>Embedded two deterministic boundary checks inside the semantic calculation engine: a <strong>Timestamp Chronology Gate</strong> (<code>POST_TS &gt;= PRE_TS</code>) that quarantines out-of-sequence records, and a hard <strong>Ceiling Guardrail</strong> (<code>MIN(1.0, DIVIDE(...))</code>) preventing mathematical ratio overflow on edge-case cohorts.</p>
+                </div>
+
+                <div>
+                    <h4 style="color: var(--cyan); font-size: 1.1rem; margin-bottom: 0.5rem;">3. Consequence Assessment</h4>
+                    <p>Executive clinical KPIs remain bounded, mathematically defensible, and auditable across every regional slice, while quarantined chronology anomalies are surfaced cleanly for regional data stewards to remediate at the source.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- =========================================================
+         FOOTER
+    ========================================================== -->
+    <footer class="site-footer">
+        <p>ANGELIQUE GREYLING | SOLUTIONS PORTFOLIO SYSTEM LOGS</p>
+    </footer>
+</body>
+</html>
