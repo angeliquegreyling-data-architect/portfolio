@@ -38,6 +38,7 @@ Executive dashboards across a global employee wellbeing platform displayed a hea
 
 #### 3. Architectural Justification & Trade-Off Mitigation
 Unfiltered denominator ratios were decommissioned. The DAX semantic layer was re-engineered to enforce a strict **Paired-Assessment Cohort Filter** (`NOT ISBLANK(PRE_SCORE) && NOT ISBLANK(POST_SCORE)`), isolating true clinical efficacy (**54.8%** across validated paired cohorts) while elevating the upstream capture gap into a dedicated, first-class operational metric: **Post-Assessment Completion Rate (`14.1%`)**.
+
 ---
 
 ### ADR-002: POWER QUERY REGIONAL EXTRACT NORMALIZATION & STAR-SCHEMA CONSOLIDATION
@@ -63,6 +64,7 @@ Embedded two deterministic boundary checks inside the semantic calculation engin
 
 #### 3. Consequence Assessment
 Executive clinical KPIs remain bounded, mathematically defensible, and auditable across every regional slice, while quarantined chronology anomalies are surfaced cleanly for regional data stewards to remediate at the source.
+
 ---
 
 ### INTERACTIVE SANDBOX ARCHITECTURE & VERIFICATION MODULES
