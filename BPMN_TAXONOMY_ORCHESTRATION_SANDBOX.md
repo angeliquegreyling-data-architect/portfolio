@@ -1,6 +1,6 @@
 # System 09: Workflow Orchestration & Deterministic Taxonomy Sandbox
 
-**Live Interactive Prototype:** [Launch BPMN & Taxonomy Orchestration Sandbox]((https://angeliquegreyling-data-architect.github.io/portfolio/bpmn-taxonomy-orchestration-sandbox))
+**Live Interactive Prototype:** [Launch BPMN & Taxonomy Orchestration Sandbox](https://angeliquegreyling-data-architect.github.io/portfolio/bpmn-taxonomy-orchestration-sandbox)
 
 ---
 
